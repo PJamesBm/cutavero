@@ -1,0 +1,15 @@
+# Administrator-only AI beta. Reuses the locally built and working AI Lab image.
+FROM videograb-ai:lab
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=8000 VIDEOGRAB_DB=/app/data/accounts.sqlite3
+ENV VIDEOGRAB_AI_ADMIN_ENABLED=0
+RUN apt-get update && apt-get install -y --no-install-recommends iptables util-linux && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt .
+RUN printf 'torch==2.5.1\ntorchvision==0.20.1\nnumpy==1.26.4\nspandrel==0.4.1\nninja==1.11.1.2\n' > /tmp/vg-constraints && python -m pip install --no-cache-dir -c /tmp/vg-constraints -r requirements.txt && python -m pip check
+# Trusted upstream release weights, never user-supplied models.
+RUN python -c "from urllib.request import urlretrieve; urlretrieve('https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth','/opt/vg-ai/realesr-general-x4v3.pth')" && test -s /opt/vg-ai/RealESRGAN_x2plus.pth
+COPY . .
+RUN useradd --create-home appuser && mkdir -p /app/downloads /app/data && chown appuser:appuser /app/downloads /app/data && chmod 0755 /app/docker/egress-entrypoint.sh
+ENTRYPOINT ["/app/docker/egress-entrypoint.sh"]
+EXPOSE 8000
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 4 --timeout 120 app:app"]

@@ -1,0 +1,16 @@
+/* Cancellation keeps the primary action in place. */
+#analyze-btn.vg-cancel-action,#download-btn.vg-cancel-action,#vg-enhance-start.vg-cancel-action {
+  background:#b83c47;color:#fff;border-color:#b83c47;
+}
+#analyze-btn.vg-cancel-action:disabled,#download-btn.vg-cancel-action:disabled,#vg-enhance-start.vg-cancel-action:disabled {opacity:.65;cursor:wait;}
+#vg-release-dialog .vgr-changes>div {padding:.7rem 0;}
+#vg-release-dialog .vgr-note {margin:.5rem 0 1rem;}
+.vg-short-info {max-width:600px;margin:clamp(24px,8vh,80px) auto;padding:clamp(22px,5vw,40px);}
+.vg-short-info .logo {display:inline-block;font-size:2rem;color:var(--ink);}
+.vg-short-info h1 {font-size:1.5rem;margin:1rem 0;}
+.vg-short-info section {padding:.9rem 0;border-top:1px solid var(--line);scroll-margin-top:1rem;}
+.vg-short-info h2 {font-size:1rem;margin:0 0 .35rem;}
+.vg-short-info p {font-size:.9rem;line-height:1.65;color:var(--muted);margin:0;}
+.vg-short-info .vg-info-back {display:inline-block;margin-top:1rem;color:var(--accent);font-size:.85rem;}
+
+.vg-short-info{width:calc(100% - 32px);box-sizing:border-box}.vg-short-info #theme-toggle{float:right;}

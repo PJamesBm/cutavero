@@ -1,0 +1,16 @@
+/* Keep the primary sign-up link distinct from the generic navigation hover rule. */
+#cv-public-nav a.cv-nav-signup,
+#cv-public-nav a.cv-nav-signup:visited,
+#cv-public-nav a.cv-nav-signup:hover,
+#cv-public-nav a.cv-nav-signup:focus-visible,
+#cv-public-nav a.cv-nav-signup:active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+#cv-public-nav a.cv-nav-signup:hover { filter: brightness(1.08); }
+#cv-public-nav a.cv-nav-signup:active { filter: brightness(.96); }
+#cv-public-nav a.cv-nav-signup:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

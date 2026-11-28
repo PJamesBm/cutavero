@@ -1,0 +1,16 @@
+/* Native links and an in-workspace legal dialog; no platform animation overrides. */
+#public-landing .vg-cta a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px;padding:.85rem 1.45rem;border-radius:12px;font-size:1rem;text-align:center;box-sizing:border-box}
+#cv-public-nav a[aria-current="page"]{outline:1px solid var(--line);outline-offset:2px}
+#cv-auth-ready{margin:0;font-size:.82rem;color:var(--muted);line-height:1.5}
+#cv-info-dialog{box-sizing:border-box;width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:clamp(20px,4vw,36px);border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);overflow:auto;box-shadow:0 24px 80px #0005;overscroll-behavior:contain}
+#cv-info-dialog::backdrop{background:rgba(9,13,22,.65);backdrop-filter:blur(4px)}
+.cv-info-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.cv-info-head .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:1.35rem}
+#cv-info-title{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 18px;line-height:1.2}
+#cv-info-dialog section{border-top:1px solid var(--line);padding:16px 0;scroll-margin:12px}
+#cv-info-dialog section h2{font-size:1.1rem;margin:0 0 7px}
+#cv-info-dialog section p{color:var(--muted);font-size:.94rem;line-height:1.65;margin:0}
+#cv-info-back{width:100%;margin-top:8px}
+@media(max-width:800px){#public-landing .vg-cta a{font-size:.92rem;min-height:48px;padding:.75rem 1rem}}
+@media(max-width:420px){#public-landing .vg-cta a{flex:1 1 auto}}
+@media(prefers-reduced-motion:no-preference){#cv-info-dialog[open]{animation:vg11-dialog .26s cubic-bezier(.2,.75,.25,1) backwards}}
