@@ -34,6 +34,9 @@ def init():
         CREATE TABLE IF NOT EXISTS mail_attempts(uid INTEGER NOT NULL, created INTEGER NOT NULL);
         CREATE INDEX IF NOT EXISTS mail_attempts_created ON mail_attempts(created);''')
         c.executescript(SETTINGS_SCHEMA)
+        columns={r['name'] for r in c.execute('PRAGMA table_info(activity)')}
+        for column,definition in [('name',"TEXT NOT NULL DEFAULT ''"),('details',"TEXT NOT NULL DEFAULT ''"),('progress','INTEGER NOT NULL DEFAULT 0')]:
+            if column not in columns: c.execute(f'ALTER TABLE activity ADD COLUMN {column} {definition}')
         if 'email_verified' not in {r['name'] for r in c.execute('PRAGMA table_info(users)')}:
             c.execute('ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 0')
         if 'plan_expires' not in {r['name'] for r in c.execute('PRAGMA table_info(users)')}:
@@ -434,15 +437,47 @@ def notifications_read():
 
 @api.get('/auth/activity')
 def activity():
+    from . import jobs
+    import config
+    limit=3 if request.args.get('limit')=='3' else 100
+    uid=g.user['id']
     with db() as c:
-        rows=c.execute('SELECT kind,status,created_at,updated_at FROM activity WHERE uid=? ORDER BY created_at DESC,rowid DESC LIMIT 100',(g.user['id'],)).fetchall()
-    return jsonify(items=[dict(r) for r in rows])
+        rows=c.execute('SELECT job_id,kind,status,created_at,updated_at,name,details,progress FROM activity WHERE uid=? ORDER BY created_at DESC,rowid DESC LIMIT ?',(uid,limit)).fetchall()
+    items=[]
+    for row in rows:
+        item=dict(row); live=jobs.get(item['job_id']); item['file_available']=False
+        if live and live['owner']==uid:
+            status=live['status']
+            item['status']='cancelling' if live.get('cancel_requested') and status in jobs.ACTIVE_STATUSES else status
+            item['progress']=live.get('progress',0)
+            if status=='done' and live.get('file'):
+                try:
+                    path=Path(live['file']).resolve()
+                    item['file_available']=config.DOWNLOAD_DIR.resolve() in path.parents and path.is_file() and time.time()-live['updated']<=config.JOB_TTL_SEC
+                except OSError: pass
+            if item['kind']=='analyze' and status=='done' and isinstance(live.get('result'),dict):
+                item['name']=history_text(live['result'].get('title'),240) or item['name']
+        items.append(item)
+    return jsonify(items=items)
 
-def record_activity(job_id,uid,kind):
-    with db() as c: c.execute('INSERT INTO activity(job_id,uid,kind,status) VALUES(?,?,?,?)',(job_id,uid,kind,'started'))
+def history_text(value,limit):
+    return ''.join(ch for ch in str(value or '') if ch.isprintable())[:limit]
 
-def finish_activity(job_id,status):
-    with db() as c: c.execute('UPDATE activity SET status=?,updated_at=CURRENT_TIMESTAMP WHERE job_id=?',(status,job_id))
+def record_activity(job_id,uid,kind,name='',details=''):
+    with db() as c: c.execute('INSERT INTO activity(job_id,uid,kind,status,name,details) VALUES(?,?,?,?,?,?)',(job_id,uid,kind,'started',history_text(name,240),history_text(details,240)))
+
+def finish_activity(job_id,status,snapshot=None):
+    snapshot=snapshot or {}
+    result=snapshot.get('result') if isinstance(snapshot.get('result'),dict) else {}
+    name=history_text(result.get('title') or snapshot.get('name'),240)
+    progress=100 if status=='done' else max(0,min(100,int(snapshot.get('progress') or 0)))
+    with db() as c:
+        c.execute("UPDATE activity SET status=?,updated_at=CURRENT_TIMESTAMP,progress=?,name=CASE WHEN name='' AND ?<>'' THEN ? ELSE name END WHERE job_id=?",(status,progress,name,name,job_id))
+
+def interrupt_activity():
+    # Called once by the single API worker on startup; CLI account operations do not run it.
+    with db() as c:
+        c.execute("UPDATE activity SET status='interrupted',updated_at=CURRENT_TIMESTAMP WHERE status IN ('started','queued','processing','downloading','cancelling')")
 
 # Sandbox checkout is opt-in, for a single explicitly allowed test account.
 # All transactions are simulated; this code never changes users.plan or plan_expires.

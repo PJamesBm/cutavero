@@ -70,7 +70,7 @@ def update(job_id, **fields):
     if fields.get("status") in ("done", "error", "cancelled"):
         try:
             from .accounts import finish_activity
-            finish_activity(job_id, fields["status"])
+            finish_activity(job_id, fields["status"], job)
         except Exception:
             logging.getLogger(__name__).exception("Unable to record job history")
     return True

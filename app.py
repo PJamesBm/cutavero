@@ -14,8 +14,9 @@ app.config["MAX_CONTENT_LENGTH"] = (
 
 config.DOWNLOAD_DIR.mkdir(exist_ok=True)
 
-from backend.accounts import api as accounts_api, init
+from backend.accounts import api as accounts_api, init, interrupt_activity
 init()
+interrupt_activity()
 app.register_blueprint(accounts_api)
 from backend.firebase_auth import api as firebase_api
 app.register_blueprint(firebase_api)

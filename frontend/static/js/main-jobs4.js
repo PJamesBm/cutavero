@@ -275,10 +275,10 @@ async function runMedia(kind, payload) {
   const endLoading = window.cvLoading.begin({job:{name:kind==='analyze'?'Video link':state.info?.title||'Video',source:kind==='analyze'?(()=>{try{return new URL(payload.url).hostname;}catch(_){return 'Link';}})():state.info?.source,details:kind==='download'?[payload.mode==='audio'?payload.quality.toUpperCase():payload.quality+'p',payload.trim?'Selected clip':null,state.info?.duration?fmtDuration(state.info.duration):null].filter(Boolean).join(' · '):'Reading video information'},title:kind==='analyze'?'Analyzing your video…':state.mode==='audio'?'Extracting audio…':'Processing your video…', button:kind==='analyze'?'analyze-btn':'download-btn', status:()=>kind==='analyze'?$('#loading span').textContent:$('#progress-msg').textContent, percent:()=>kind==='download'?parseFloat($('#bar-fill').style.width):null});
   let outcome={status:'error',message:'Processing interrupted.'};
   try {
-    const {job_id} = await api(kind === 'analyze' ? '/api/analyze/start' : '/api/download', payload);
+    const {job_id} = await api(kind === 'analyze' ? '/api/analyze/start' : '/api/download', kind==='download'?{...payload,history_name:String(state.info?.title||'').slice(0,240)}:payload);
     if (!mediaCurrent(op)) return;
     if (!job_id) throw new Error('Could not start processing.');
-    op.id = job_id;
+    op.id = job_id; endLoading.attach(job_id);
     if (op.cancelRequested) await sendMediaCancel(op);
     while (mediaCurrent(op)) {
       let p;

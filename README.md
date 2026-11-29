@@ -1,4 +1,4 @@
-# Cutavero v1.1
+# Cutavero v1.1.2
 
 **Create beyond the frame.** An independent video workspace built in the Philippines, established in 2026. Currently a controlled beta.
 
@@ -6,7 +6,9 @@
 
 - Authorized media downloads, audio extraction and visual trimming.
 - AI enhancement using Real-ESRGAN; up to 4K within eligible plan limits.
-- Cancellable processing and a session-based Jobs view.
+- Cancellable processing and persistent account-based history for the latest 100 accepted jobs; media files remain temporary.
+- Tab-scoped session restoration, dashboard history navigation and configurable motion.
+- A three-entry recent activity summary with access to the full Jobs view.
 - Firebase email verification and Google sign-in (Gmail in this beta), with manual administrator approval and legacy account linking.
 - Membership administration, AI allowances, and a one-time launch gift.
 - Light/dark themes, branded loading animations and responsive layouts.

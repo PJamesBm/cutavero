@@ -4,7 +4,7 @@
 <head>
 
   <meta charset="utf-8">
-  <meta name="videograb-ui-build" content="v1.1-cutavero-stability12">
+  <meta name="videograb-ui-build" content="v1.1.2-cutavero-release14">
 
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
@@ -64,7 +64,7 @@
 
   <header class="nav">
 
-    <a class="logo" href="/" aria-label="Cutavero home"><img class="cv-mark" src="/static/img/cutavero.svg" alt="" width="32" height="32"><span class="cv-wordmark">cutavero<span class="cv-dot">.</span></span> <span class="vg-version">v1.1</span></a>
+    <a class="logo" href="/" aria-label="Cutavero home"><img class="cv-mark" src="/static/img/cutavero.svg" alt="" width="32" height="32"><span class="cv-wordmark">cutavero<span class="cv-dot">.</span></span> <span class="vg-version">v1.1.2</span></a>
 
     <div id="server-status"
          class="server-status"
@@ -130,7 +130,7 @@
     <div id="public-landing" class="vg-landing">
       <div class="vg-landing-top">
         <div class="vg-intro">
-          <div class="vg-kicker">CUTAVERO / V1.1</div>
+          <div class="vg-kicker">CUTAVERO / V1.1.2</div>
           <h1>Create beyond<br><em>the frame.</em></h1>
           <p class="vg-lead">Your all-in-one video workspace. Download, trim, extract audio and enhance your videos with AI — with more creative tools on the horizon.</p>
           <div class="vg-cta"><a id="landing-signup" class="primary" href="/signup.html">Create free account</a><a id="landing-login" class="account-button" href="/signin.html">Sign in</a></div>
@@ -229,7 +229,7 @@
         </form>
         <p id="user-support-message" class="account-message" role="status" hidden></p><div id="user-support-list"></div><div id="user-support-thread" class="vg-thread" hidden></div>
       </section>
-      <div class="panel settings-card"><div class="admin-list-heading"><h3>Recent processing activity</h3><button id="refresh-activity" class="account-button" type="button">Refresh</button></div><p class="account-help">Up to 100 jobs recorded since this update. Previews may appear as trims. A job interrupted by a server restart may retain its last recorded status.</p><p id="activity-message" class="account-message" role="status" hidden></p><div id="activity-list"></div></div>
+      <div class="panel settings-card"><div class="admin-list-heading"><h3>Recent processing activity</h3><button id="refresh-activity" class="account-button" type="button">Refresh</button></div><p class="account-help">Your three most recent processing jobs.</p><p id="activity-message" class="account-message" role="status" hidden></p><div id="activity-list"></div><button id="view-full-activity" class="account-button" type="button" style="margin-top:14px">View full recent processing activity</button></div>
     </section>
     <section id="notifications-panel" class="profile-view" hidden aria-labelledby="notifications-title">
       <div class="admin-heading"><div><div class="account-eyebrow">UPDATES</div><h2 id="notifications-title">Notifications</h2><p class="account-intro">Account decisions, membership updates and security alerts.</p></div><div class="account-actions"><button id="refresh-notifications" class="account-button" type="button">Refresh</button><button id="read-notifications" class="account-button" type="button" disabled>Mark all as read</button></div></div>
@@ -314,10 +314,10 @@
     <!-- Protected Application -->
 
     <section id="cv-jobs-panel" hidden aria-labelledby="cv-jobs-title">
-      <div class="cv-jobs-heading"><div><p class="account-eyebrow">YOUR ACTIVITY</p><h1 id="cv-jobs-title">Jobs</h1><p class="muted">Track your media processing, even while you explore Cutavero.</p></div><button type="button" class="account-button" id="cv-jobs-clear">Clear finished</button></div>
+      <div class="cv-jobs-heading"><div><p class="account-eyebrow">YOUR ACTIVITY</p><h1 id="cv-jobs-title">Jobs</h1><p class="muted">Track your media processing and retained account history.</p></div><div class="cv-job-actions"><button type="button" class="account-button" id="cv-jobs-refresh">Refresh</button><button type="button" class="account-button" id="cv-jobs-clear">Hide finished</button></div></div>
       <div class="cv-jobs-stats"><div><span>In progress</span><strong id="cv-jobs-active">0</strong></div><div><span>Completed</span><strong id="cv-jobs-done">0</strong></div><div><span>Other</span><strong id="cv-jobs-other">0</strong></div></div>
-      <p class="muted cv-jobs-note">Jobs in this browser session. Keep this tab open while processing. Completed files are temporary.</p>
-      <div id="cv-jobs-list"></div>
+      <p class="muted cv-jobs-note">Your latest 100 accepted jobs are saved to your account. Processing can continue after you leave. Completed files are temporary; a server restart interrupts active jobs.</p>
+      <p id="cv-jobs-sync" class="account-message" role="status" hidden></p><div id="cv-jobs-list"></div>
       <div id="cv-jobs-empty" class="panel cv-jobs-empty"><h2>No jobs yet</h2><p class="muted">Start a download, analysis or AI enhancement from your workspace.</p><button class="primary" type="button" id="cv-jobs-start">Go to workspace</button></div>
     </section>
     <div id="app-content" hidden>
@@ -725,7 +725,7 @@
 <div class="cv-info-head"><span class="logo"><img class="cv-mark" src="/static/img/cutavero.svg" alt="" width="32" height="32"><span class="cv-wordmark">cutavero<span class="cv-dot">.</span></span></span><button type="button" id="cv-info-close" class="vg-inquiry-close" aria-label="Close information">×</button></div>
 <h2 id="cv-info-title" tabindex="-1">About, Privacy &amp; Terms</h2>
 <section id="cv-info-about"><h2>About</h2><p>Cutavero is a self-hosted video workspace for authorized media downloads, trimming, audio extraction and AI enhancement.</p></section>
-<section id="cv-info-privacy"><h2>Privacy</h2><p>We store account details, usage and support messages to operate the service. Firebase Authentication (Google) handles verified sign-ins and email recovery. Media is processed and stored temporarily on our server. External hosting, networking and media services may handle connection data. Contact Support for privacy requests.</p></section>
+<section id="cv-info-privacy"><h2>Privacy</h2><p>We store account details, usage, support messages and up to 100 recent job records (including filenames, processing settings and timestamps) to operate the service. Firebase Authentication (Google) handles verified sign-ins and email recovery. Media is processed and stored temporarily on our server. External hosting, networking and media services may handle connection data. Contact Support for privacy requests.</p></section>
 <section id="cv-info-terms"><h2>Terms</h2><p>Only process content you own or have permission to use. Respect platform rules and copyright. Access and processing are subject to account limits and server availability. Membership arrangements are made privately with the administrator.</p></section>
 <button id="cv-info-back" type="button" class="primary">Back to Cutavero</button>
 </dialog>
@@ -747,14 +747,14 @@
 
   <dialog id="vg-release-dialog" aria-labelledby="vg-release-title" aria-describedby="vg-release-intro">
     <div class="vgr-top"><span>RELEASE NOTES</span><button id="vg-release-close" type="button" aria-label="Close release notes">×</button></div>
-    <h2 id="vg-release-title">What’s new in v1.1</h2>
-    <p id="vg-release-intro">VideoGrab is now Cutavero. Your account and existing tools stay the same.</p>
+    <h2 id="vg-release-title">What’s new in v1.1.2</h2>
+    <p id="vg-release-intro">A smoother workspace. Your work stays with you.</p>
     <div class="vgr-changes">
-      <div><h3>AI video enhancement</h3><p>Restore quality or upscale to 4K with Fast AI and High-quality AI, within your plan limits.</p></div>
-      <div><h3>More control</h3><p>Cancel analysis, downloads and AI processing when needed.</p></div>
-      <div><h3>Memberships &amp; launch gift</h3><p>Plus: 1 AI job/day. Pro: 3/day. Eligible Free accounts can claim one 4K trial.</p></div>
+      <div><h3>Saved job history</h3><p>Your latest 100 accepted jobs stay with your account, even after signing out or switching devices.</p></div>
+      <div><h3>Cleaner activity</h3><p>See your three most recent jobs in Settings, or open the full Jobs view for details and available downloads.</p></div>
+      <div><h3>Better navigation &amp; motion</h3><p>Refresh without losing a valid session, use Back and Forward, and choose Full motion in Appearance.</p></div>
     </div>
-    <p class="vgr-note">AI Frame Interpolation · planned up to 140 FPS. Coming soon.</p>
+    <p class="vgr-note">Job records are saved separately from media. Downloadable files remain temporary. AI Frame Interpolation is still coming soon.</p>
     <button id="vg-release-done" type="button" class="primary" autofocus>Continue to Cutavero</button>
   </dialog>
 
@@ -785,7 +785,7 @@
     <div class="cv-startup-bottom">
       <div class="cv-startup-track" aria-hidden="true"><span></span></div>
       <p id="cv-startup-status" role="status" aria-live="polite">Signed in successfully</p>
-      <p class="cv-startup-version">Cutavero v1.1</p>
+      <p class="cv-startup-version">Cutavero v1.1.2</p>
     </div>
   </dialog>
 
@@ -810,18 +810,18 @@
   <!-- JavaScript -->
 
 <script src="/static/js/config.js"></script>
-<script src="/static/js/release-notes.js?v=1.1-final8"></script>
-<script src="/static/js/cutavero-jobs4.js"></script>
+<script src="/static/js/release-notes.js?v=1.1.2-release14"></script>
+<script src="/static/js/cutavero-jobs4.js?v=history13"></script>
 <script src="/static/js/auth-fix10.js?v=stability12"></script>
 <script src="/static/js/cutavero-firebase10.js"></script>
-<script src="/static/js/settings-firebase7.js?v=stability12"></script>
-<script src="/static/js/main-jobs4.js"></script>
-<script src="/static/js/trimmer-jobs4.js"></script>
+<script src="/static/js/settings-firebase7.js?v=history13"></script>
+<script src="/static/js/main-jobs4.js?v=history13"></script>
+<script src="/static/js/trimmer-jobs4.js?v=history13"></script>
 <script src="/static/js/status.js"></script>
-<script src="/static/js/insights-fix10.js?v=stability12"></script>
+<script src="/static/js/insights-fix10.js?v=history13"></script>
 <script src="/static/js/dashboard.js?v=1.1-jobs4"></script>
 
-<script src="/static/js/ai-enhance-jobs4.js"></script>
+<script src="/static/js/ai-enhance-jobs4.js?v=history13"></script>
 
 <script src="/static/js/ai-gift.js?v=1.1-release-gift6"></script>
 <script src="/static/js/cutavero-polish5.js?v=stability12"></script>

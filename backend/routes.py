@@ -126,6 +126,7 @@ def analyze_start():
         return _err(str(exc), 429)
     from .media_process import start
     try:
+        record_activity(job_id,g.user['id'],'analyze',details=(detect_platform(url) or {}).get('name','Video analysis'))
         start(job_id, 'analyze', dict(url=url, admin=g.user['role']=='admin'))
     except Exception:
         jobs.update(job_id, status='error', message='Could not start analysis.')
@@ -222,7 +223,11 @@ def download_route():
         if not consume(g.user):
             jobs.update(job_id, status="error", message="Daily job limit reached.")
             return _err("Daily job limit reached.", 429)
-        record_activity(job_id, g.user["id"], "trim" if trim else ("audio" if mode=="audio" else "download"))
+        title=data.get('history_name')
+        title=title[:240] if isinstance(title,str) else ''
+        detail=(detect_platform(url) or {}).get('name','Media')+' · '+(quality.upper() if mode=='audio' else 'Original quality' if quality=='original' else quality+'p')
+        if trim: detail+=f' · Clip {trim[0]}–{trim[1]}s'
+        record_activity(job_id,g.user['id'],'trim' if trim else ('audio' if mode=='audio' else 'download'),name=title,details=detail)
         downloader.start(job_id, url, mode, quality, trim)
     except Exception:
         jobs.update(job_id, status="error", message="Could not start download.")
@@ -414,7 +419,7 @@ def upscale_route():
             return _err('Upload cancelled.',409)
         if not ai_service.claim(g.user,key):
             return _err("AI access or allowance changed. Refresh your account status.",429)
-        record_activity(job_id,g.user["id"],"upscale")
+        record_activity(job_id,g.user["id"],"upscale",name=Path((upload.filename or "Video").replace("\\","/")).name,details=("Fast AI" if mode=="fast" else "High-quality AI")+" · "+("Restore quality" if target=="restore" else target+"p"))
         threading.Thread(target=ai_service.run,args=(job_id,root,mode,target,key),daemon=True).start()
         started=True
         return jsonify(job_id=job_id)

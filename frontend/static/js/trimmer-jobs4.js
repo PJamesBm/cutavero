@@ -350,6 +350,7 @@
         "/api/download",
         {
           url: state.url,
+          history_name: String(state.info.title||'').slice(0,240),
           mode: "video",
           quality: String(qualities[0]),
           trim: {
@@ -359,7 +360,7 @@
         }
       );
 
-      op.id=job_id;
+      op.id=job_id; endLoading.attach(job_id);
       if(op.cancelled || current!==generation) {
         await api('/api/cancel/'+job_id,{});
         if(current===generation) await waitForJob(job_id,current);

@@ -20,10 +20,11 @@
   const quotaText=()=>trial?(remaining===1?'1 free launch AI job available · up to 4K. Accepted jobs count even if cancelled or unsuccessful.':'Your one-time AI gift has been used or expired. Choose a membership for continued access.'):remaining===null?'No daily AI limit (administrator).':policy?`${remaining} of ${policy.daily} AI ${policy.daily===1?'job':'jobs'} available today · resets at midnight UTC (8 AM Philippine time). Accepted jobs count even if cancelled or unsuccessful.`:'';
   const sourceError=()=>{const f=file.files[0]; if(!policy)return ''; if(f&&f.size>policy.upload_mib*1048576)return `Maximum upload is ${policy.upload_mib} MiB.`; if(source&&(source.duration>policy.seconds+0.05||Math.max(source.width,source.height)>policy.input_long||Math.min(source.width,source.height)>policy.input_short))return `Use a clip up to ${policy.seconds} seconds and ${policy.input_short}p.`;return '';};
   const showError=text=>{error.textContent=text||'';error.hidden=!text;};
-  let endEnhance=null, enhanceOutcome=null;
+  let endEnhance=null, enhanceOutcome=null, resumed=false;
   function syncEnhanceLoader(){
-    if(busy&&!endEnhance) endEnhance=window.cvLoading.begin({job:{name:file.files[0]?.name||'AI video enhancement',source:'Local video',details:[mode.value==='fast'?'Fast AI':'High-quality AI',target.value==='restore'?'Restore quality':target.value+'p',source?source.duration.toFixed(1)+'s':null,file.files[0]? (file.files[0].size/1048576).toFixed(1)+' MiB':null].filter(Boolean).join(' · ')},title:'Enhancing your video…',button:'vg-enhance-start',status:()=>msg.textContent,percent:()=>submitting?null:bar.value});
-    if(!busy&&endEnhance){endEnhance(enhanceOutcome||{status:'error',message:'Processing interrupted.'});endEnhance=null;enhanceOutcome=null;}
+    if(busy&&!endEnhance) endEnhance=window.cvLoading.begin({job:{name:file.files[0]?.name||'AI video enhancement',source:'Local video',details:[mode.value==='fast'?'Fast AI':'High-quality AI',target.value==='restore'?'Restore quality':target.value+'p',source?source.duration.toFixed(1)+'s':null,file.files[0]? (file.files[0].size/1048576).toFixed(1)+' MiB':null].filter(Boolean).join(' · ')},title:'Enhancing your video…',minimized:resumed,button:'vg-enhance-start',status:()=>msg.textContent,percent:()=>submitting?null:bar.value});
+    if(busy&&job&&endEnhance)endEnhance.attach(job);
+    if(!busy&&endEnhance){endEnhance(enhanceOutcome||{status:'error',message:'Processing interrupted.'});endEnhance=null;enhanceOutcome=null;resumed=false;}
   }
   function controls(){syncEnhanceLoader();[file,mode,target].forEach(x=>x.disabled=busy||!allowed||(trial&&remaining===0));start.disabled=busy?cancelRequested:!allowed||remaining===0||!!sourceError()||!file.files.length||!!(source&&!dimensions(target.value));start.textContent=busy?(cancelRequested?'Cancelling…':'Cancel'):'Enhance video';start.classList.toggle('vg-cancel-action',busy);cancel.hidden=true;el('vg-enhance-quota').textContent=quotaText();el('vg-trial-plans').hidden=!trial||remaining!==0;syncChoices();}
   el('vg-trial-plans').onclick=()=>el('open-plans').click();
@@ -66,7 +67,7 @@
       el('vg-upscale-lock-label').textContent=data.members_enabled?'MEMBERS ONLY':'COMING SOON';
       el('vg-upscale-lock-copy').textContent=data.members_enabled?'AI enhancement is included with active Plus and Pro memberships. If eligible for the free launch gift, claim it from the gift icon. Open membership plans to send an inquiry.':'AI enhancement is temporarily unavailable.';
       if(!file.files.length)el('vg-enhance-info').textContent=limitsText();options();
-      if(data.job_id&&!job&&!submitting){job=data.job_id;busy=true;panel.hidden=false;locked.hidden=true;progress.hidden=false;save.hidden=true;poll(job,token);}
+      if(data.job_id&&!job&&!submitting){job=data.job_id;resumed=true;busy=true;panel.hidden=false;locked.hidden=true;progress.hidden=false;save.hidden=true;poll(job,token);}
       controls();
     }catch(e){if(seq===serial&&same(token)){if(!busy){allowed=false;panel.hidden=true;locked.hidden=false;}controls();}}
   };

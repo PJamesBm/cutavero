@@ -4,7 +4,7 @@
   let key=null;
   window.vgShowReleaseNotes=(user)=>{
     if(!user || user.id==null || dialog.open || typeof dialog.showModal!=='function')return;
-    const next=`videograb:release:v1.1:release-gift6:${user.id}`;
+    const next=`videograb:release:v1.1.2:release14:${user.id}`;
     if(seen.has(next))return;
     try{if(localStorage.getItem(next)==='1')return;}catch(_){/* storage unavailable */}
     key=next;
