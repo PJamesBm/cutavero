@@ -1,4 +1,4 @@
-/* v4.6 admin reporting, support, and signed-out landing. No HTML injection. */
+/* Administration, support and account insights. */
 (() => {
   const el=accountEl, node=makeNode;
   const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(n/100);

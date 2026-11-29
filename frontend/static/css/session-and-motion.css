@@ -1,4 +1,4 @@
-/* Session recovery and motion preference, no layout changes to processing tools. */
+/* Session recovery and motion preferences. */
 html[data-cv-restoring] :is(#vg-shell,.footer,#cv-public-nav,#vg-account-nav){visibility:hidden;}
 #cv-session-restore{position:fixed;inset:0;z-index:10000;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:24px;}
 #cv-session-restore .cv-session-content{width:min(100%,420px);text-align:center;display:grid;justify-items:center;gap:16px;}

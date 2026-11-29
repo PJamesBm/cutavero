@@ -1,4 +1,4 @@
-/* v1.1 wide public landing. Do not change authenticated workspace layout. */
+/* Wide public landing layout. */
 body:has(#public-landing:not([hidden])) #vg-shell,
 body:has(#public-landing:not([hidden])) header.nav,
 body:has(#public-landing:not([hidden])) .footer {

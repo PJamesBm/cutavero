@@ -1,4 +1,4 @@
-/* Cutavero startup and additional presentation-only motion. */
+/* Startup screen and processing overlays. */
 #cv-startup {
   position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
   width: 100%; max-width: none; height: 100%; max-height: none;

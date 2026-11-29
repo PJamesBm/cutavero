@@ -1,4 +1,4 @@
-/* v1.1 public landing and membership inquiry. Scoped to avoid workspace changes. */
+/* Public landing and membership inquiry. */
 #public-landing{margin:clamp(1.25rem,4vw,3rem) 0 2rem}
 #public-landing .vg-landing-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:center;padding:clamp(1.4rem,4vw,3rem);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 5% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 68%),var(--surface)}
 #public-landing .vg-intro h1{font-size:clamp(2.65rem,5.4vw,4.65rem);line-height:1.04;max-width:none;letter-spacing:-.055em;margin:1rem 0 1.15rem;text-wrap:initial}

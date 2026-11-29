@@ -1,4 +1,4 @@
-/* Scoped authentication polish. Authentication, workspace and carousel scripts unchanged. */
+/* Public authentication forms. */
 #public-landing #login-panel {
   --auth-radius: 12px;
   --auth-control: 48px;

@@ -1,4 +1,4 @@
-/* VideoGrab v1.1 — presentation only. No layout or application state changes. */
+/* Interface transitions and dialog animations. */
 @keyframes vg11-arrive {
   from { opacity: .35; translate: 0 12px; }
   to { opacity: 1; translate: 0 0; }

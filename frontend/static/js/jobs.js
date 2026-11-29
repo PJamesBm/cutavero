@@ -1,4 +1,4 @@
-/* Foreground loaders and session-local job cards. Server remains authoritative. */
+/* Processing overlays and account job history. The API is authoritative. */
 (() => {
  const el=id=>document.getElementById(id), dialog=el('cv-work-loader'), entries=new Map(), history=new Map(), remote=new Map();
  let fetching=false, lastFetch=0, hideFinished=false;

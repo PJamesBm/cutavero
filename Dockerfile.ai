@@ -1,4 +1,4 @@
-# Administrator-only AI beta. Reuses the locally built and working AI Lab image.
+# GPU processing image; build the ai-lab base image first.
 FROM videograb-ai:lab
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=8000 VIDEOGRAB_DB=/app/data/accounts.sqlite3
 ENV VIDEOGRAB_AI_ADMIN_ENABLED=0

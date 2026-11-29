@@ -1,4 +1,4 @@
-/* Native links and an in-workspace legal dialog; no platform animation overrides. */
+/* Public navigation and workspace information dialogs. */
 #public-landing .vg-cta a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px;padding:.85rem 1.45rem;border-radius:12px;font-size:1rem;text-align:center;box-sizing:border-box}
 #cv-public-nav a[aria-current="page"]{outline:1px solid var(--line);outline-offset:2px}
 #cv-auth-ready{margin:0;font-size:.82rem;color:var(--muted);line-height:1.5}

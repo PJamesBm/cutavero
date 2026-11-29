@@ -1,4 +1,4 @@
-/* Separate entry screens, with the same workspace shell. No carousel overrides. */
+/* Public entry screens and navigation. */
 #cv-public-nav{display:flex;align-items:center;gap:8px;white-space:nowrap}
 #cv-public-nav a{font-size:.84rem;font-weight:700;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:10px;transition:background .2s,color .2s}
 #cv-public-nav a:hover{background:var(--surface)}

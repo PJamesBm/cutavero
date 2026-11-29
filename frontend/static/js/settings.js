@@ -1,4 +1,4 @@
-// Account-only views; existing media controls and session storage are unchanged.
+// Account settings, notifications and activity.
 let notificationSequence=0, latestNotificationId=0;
 const viewToken=()=>accessToken;
 const sameAccount=token=>!!activeUser&&token===accessToken;
