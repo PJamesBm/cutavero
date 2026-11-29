@@ -4,7 +4,7 @@
 <head>
 
   <meta charset="utf-8">
-  <meta name="videograb-ui-build" content="v1.1-cutavero-signup11">
+  <meta name="videograb-ui-build" content="v1.1-cutavero-stability12">
 
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;700&display=swap"
         rel="stylesheet">
 
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=stability12">
   <link rel="stylesheet" href="/static/css/trimmer.css">
   <link rel="stylesheet" href="/static/css/accounts.css">
   <link rel="stylesheet" href="/static/css/membership.css">
@@ -34,27 +34,28 @@
 
   <link rel="stylesheet" href="/static/css/insights.css">
   <link rel="stylesheet" href="/static/css/dashboard.css">
-  <link rel="stylesheet" href="/static/css/workspace.css?v=1.0.0">
+  <link rel="stylesheet" href="/static/css/workspace.css?v=stability12">
   <link rel="stylesheet" href="/static/css/mobile.css?v=491">
   <link rel="stylesheet" href="/static/css/release.css?v=1.1-beta.1">
   <link rel="stylesheet" href="/static/css/enhance-release.css?v=1.1-ui-fix3">
   <link rel="stylesheet" href="/static/css/ai-gift.css?v=1.1-release-gift6">
-  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/theme.js?v=stability12"></script>
 
   <link rel="stylesheet" href="/static/css/final8.css?v=1.1-final8">
   <link rel="stylesheet" href="/static/css/final9.css?v=1.1-release-final9">
   <link rel="stylesheet" href="/static/css/final10.css?v=1.1-release-final10">
-  <link rel="stylesheet" href="/static/css/final11-motion.css?v=1.1-release-final11">
+  <link rel="stylesheet" href="/static/css/final11-motion.css?v=stability12">
 <link rel="icon" type="image/svg+xml" href="/static/img/cutavero.svg">
 <link rel="stylesheet" href="/static/css/cutavero-brand.css?v=1">
-<link rel="stylesheet" href="/static/css/cutavero-loading3.css">
-<link rel="stylesheet" href="/static/css/cutavero-jobs4.css">
-<link rel="stylesheet" href="/static/css/cutavero-polish6.css">
+<link rel="stylesheet" href="/static/css/cutavero-loading3.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-jobs4.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-polish6.css?v=stability12">
 <link rel="stylesheet" href="/static/css/cutavero-firebase7.css">
-<link rel="stylesheet" href="/static/css/cutavero-auth-polish8.css">
-<link rel="stylesheet" href="/static/css/cutavero-auth-pages9.css">
-<link rel="stylesheet" href="/static/css/cutavero-auth-fix10.css">
+<link rel="stylesheet" href="/static/css/cutavero-auth-polish8.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-auth-pages9.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-auth-fix10.css?v=stability12">
 <link rel="stylesheet" href="/static/css/cutavero-signup-contrast11.css">
+<link rel="stylesheet" href="/static/css/cutavero-stability12.css?v=12">
 </head>
 
 <body data-cv-page="signin">
@@ -109,6 +110,7 @@
 
   </header>
 
+  <section id="cv-session-restore" role="status" aria-live="polite" hidden><div class="cv-session-content"><img src="/static/img/cutavero.svg" alt=""><h2>Opening Cutavero</h2><p id="cv-session-message">Checking your session…</p><div id="cv-session-actions" class="cv-session-actions" hidden><button type="button" class="account-button" id="cv-session-retry">Retry</button><button type="button" class="account-button" id="cv-session-exit">Sign out</button></div></div></section>
   <main id="vg-shell">
     <aside id="vg-sidebar" class="vg-sidebar" hidden>
       <nav aria-label="Workspace navigation">
@@ -211,7 +213,7 @@
     <section id="settings-panel" class="profile-view" hidden aria-labelledby="settings-title">
       <div class="admin-heading"><div><div class="account-eyebrow">YOUR ACCOUNT</div><h2 id="settings-title">Account settings</h2><p class="account-intro">Manage your profile, password and sign-in sessions.</p></div></div>
       <div class="settings-grid">
-        <div class="panel settings-card"><h3>Personal information</h3><p class="account-help">Your email address is managed separately.</p><form id="settings-name-form" class="settings-form"><label class="account-field">Display name<input id="settings-name" required minlength="2" maxlength="60" autocomplete="name"></label><label class="account-field">Email address<input id="settings-email" readonly type="email"></label><button class="account-button admin-save" type="submit">Save changes</button><p id="settings-name-message" class="account-message" role="status" hidden></p></form></div>
+        <div class="panel settings-card"><h3>Appearance</h3><p class="account-help">Choose full animation or follow your device’s accessibility setting.</p><label class="cv-motion-control">Animations <select data-cv-motion-select aria-label="Animation preference"><option value="system">System default</option><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select></label></div><div class="panel settings-card"><h3>Personal information</h3><p class="account-help">Your email address is managed separately.</p><form id="settings-name-form" class="settings-form"><label class="account-field">Display name<input id="settings-name" required minlength="2" maxlength="60" autocomplete="name"></label><label class="account-field">Email address<input id="settings-email" readonly type="email"></label><button class="account-button admin-save" type="submit">Save changes</button><p id="settings-name-message" class="account-message" role="status" hidden></p></form></div>
         <div class="panel settings-card"><h3>Change password</h3><p class="account-help">Changing your password signs out all sessions, including this one.</p><form id="settings-password-form" class="settings-form"><label class="account-field">Current password<input id="settings-current" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label><label class="account-field">New password<input id="settings-new" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label class="account-field">Confirm new password<input id="settings-confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button class="account-button admin-save" type="submit">Change password</button><p id="settings-password-message" class="account-message" role="status" hidden></p></form></div>
         <div class="panel settings-card"><div class="admin-list-heading"><h3>Other sessions</h3><button id="settings-session-refresh" class="account-button" type="button">Refresh</button></div><p id="settings-session-count" class="account-help">Checking sessions…</p><form id="settings-revoke-form" class="settings-form"><label class="account-field">Confirm your current password<input id="settings-revoke-password" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label><button class="account-button" type="submit">Sign out other sessions</button><p id="settings-revoke-message" class="account-message" role="status" hidden></p></form></div>
         <div class="panel settings-card"><h3>Email security</h3><p id="settings-email-state" class="account-help"></p><p class="account-help">Email verification and recovery are handled by your sign-in provider.</p><a href="/security.html" class="account-button settings-link">Email verification and recovery</a></div>
@@ -716,6 +718,7 @@
 
     </nav>
 
+  <label class="cv-motion-control">Animations <select data-cv-motion-select aria-label="Animation preference"><option value="system">System default</option><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select></label>
   </footer>
 
   <dialog id="cv-info-dialog" aria-labelledby="cv-info-title">
@@ -809,19 +812,20 @@
 <script src="/static/js/config.js"></script>
 <script src="/static/js/release-notes.js?v=1.1-final8"></script>
 <script src="/static/js/cutavero-jobs4.js"></script>
-<script src="/static/js/auth-fix10.js"></script>
+<script src="/static/js/auth-fix10.js?v=stability12"></script>
 <script src="/static/js/cutavero-firebase10.js"></script>
-<script src="/static/js/settings-firebase7.js"></script>
+<script src="/static/js/settings-firebase7.js?v=stability12"></script>
 <script src="/static/js/main-jobs4.js"></script>
 <script src="/static/js/trimmer-jobs4.js"></script>
 <script src="/static/js/status.js"></script>
-<script src="/static/js/insights-fix10.js"></script>
+<script src="/static/js/insights-fix10.js?v=stability12"></script>
 <script src="/static/js/dashboard.js?v=1.1-jobs4"></script>
 
 <script src="/static/js/ai-enhance-jobs4.js"></script>
 
 <script src="/static/js/ai-gift.js?v=1.1-release-gift6"></script>
-<script src="/static/js/cutavero-polish5.js"></script>
+<script src="/static/js/cutavero-polish5.js?v=stability12"></script>
+<script src="/static/js/cutavero-session12.js?v=12"></script>
 </body>
 
 </html>

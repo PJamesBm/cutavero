@@ -6,7 +6,7 @@ h1,h2,h3{overflow-wrap:anywhere}h3{line-height:1.3}
 #vg-shell :is(.profile-card,.settings-card,.admin-list,.vg-admin-page,.cv-job-card,.plan-card){border-radius:var(--cv-card);padding:var(--cv-pad);box-shadow:var(--cv-elevation)}
 #app-content :is(.preview,#vg-ai-enhance,#upscale,#vg-video-smoothing){border-radius:var(--cv-card);padding:var(--cv-pad);box-shadow:var(--cv-elevation);margin-top:var(--cv-gap)}
 #vg-shell :is(.profile-view,.admin-view,#cv-jobs-panel){margin-block:0;padding-block:clamp(24px,3vw,40px) 32px}
-#vg-shell :is(.admin-heading h2,#cv-jobs-title,#vg-ai-title){font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(1.85rem,3.5vw,2.8rem);line-height:1.12;letter-spacing:-.045em;margin:0;max-width:none}
+#vg-shell :is(.admin-heading h2,#cv-jobs-title,#vg-ai-title){font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.85rem,3.5vw,2.8rem);line-height:1.12;letter-spacing:-.045em;margin:0;max-width:none}
 #vg-shell :is(.admin-heading,.cv-jobs-heading){align-items:flex-start;margin-bottom:var(--cv-gap);gap:var(--cv-gap)}
 #vg-shell :is(.account-eyebrow,.cv-job-kind,.vg-ai-status){font-size:.73rem;letter-spacing:.095em;font-weight:700;line-height:1.4;margin-bottom:.55rem}
 #vg-shell :is(.account-intro,.cv-jobs-heading .muted){font-size:.95rem;line-height:1.65;margin:.55rem 0 0;max-width:65ch}
@@ -25,16 +25,16 @@ h1,h2,h3{overflow-wrap:anywhere}h3{line-height:1.3}
 #app-content .chip span{border-radius:var(--cv-control);min-height:40px;display:inline-flex;align-items:center}
 #app-content :is(.trim-section,.vge-upload,.vge-modes button,.vge-targets button){border-radius:14px}
 #app-content .tabs{border-radius:13px}#app-content .tabs button{border-radius:10px;min-height:40px}
-.cv-job-name{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(1.1rem,2vw,1.35rem)}
+.cv-job-name{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.1rem,2vw,1.35rem)}
 .cv-job-tag{font-weight:700;line-height:1.4;align-self:flex-start}
 .cv-job-tag[data-status=running]{background:var(--cv-tint);border-color:var(--cv-hover-line)}
 .cv-job-tag[data-status=done]{color:var(--cv-success);background:color-mix(in srgb,var(--cv-success) 8%,var(--surface));border-color:color-mix(in srgb,var(--cv-success) 30%,var(--line))}
 .cv-job-tag[data-status=error],.cv-job-tag[data-status=failed]{color:var(--danger)}
 .cv-job-track{height:6px}.cv-job-time{font-size:.8rem;line-height:1.5}.cv-job-actions{gap:.65rem;margin-top:.85rem}.cv-job-actions :is(button,a){font-size:.86rem;min-height:44px}
-.cv-jobs-empty .muted{margin-inline:auto}.cv-jobs-empty h2{font-size:1.55rem}.cv-jobs-stats strong{font-family:'Bricolage Grotesque',system-ui,sans-serif}.cv-jobs-note{max-width:none}
+.cv-jobs-empty .muted{margin-inline:auto}.cv-jobs-empty h2{font-size:1.55rem}.cv-jobs-stats strong{font-family:"Bricolage Grotesque",system-ui,sans-serif}.cv-jobs-note{max-width:none}
 /* Preserve wide public layout and existing logo. */
 #public-landing .vg-landing-top{position:relative;isolation:isolate}
-#public-landing .vg-landing-top::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 55%)}
+#public-landing .vg-landing-top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 55%)}
 #public-landing #login-panel{box-shadow:var(--cv-elevation)}
 #public-landing :is(.vg-feature-grid article,.vg-mini-plans>div){border-radius:var(--cv-card)}
 #public-landing .vg-mini-plans>div{gap:.75rem;flex-wrap:wrap}
@@ -50,18 +50,21 @@ h1,h2,h3{overflow-wrap:anywhere}h3{line-height:1.3}
 @keyframes cv5-menu{from{opacity:0;translate:0 -6px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
 @keyframes cv5-status{from{scale:.9;opacity:.65}to{scale:1;opacity:1}}
 @keyframes cv5-halo{0%,100%{opacity:.55}50%{opacity:1}}
-@media(prefers-reduced-motion:no-preference){
-#public-landing .vg-landing-top::before{animation:cv5-halo 9s ease-in-out 2}
-#vg-shell :is(.profile-view,.admin-view,#cv-jobs-panel,#vg-ai-panel):not([hidden]),#app-content:not([hidden]),.vg-short-info,.security-panel{animation:cv5-enter .42s var(--cv-ease) both}
-.vg-profile-dropdown:not([hidden]){animation:cv5-menu .23s var(--cv-ease) both}
-.cv-job-tag[data-status=done],.cv-job-tag[data-status=cancelled],.cv-job-tag[data-status=error]{animation:cv5-status .3s var(--cv-ease) both}
-:is(.primary,.account-button,.secondary-btn,.cv-job-save,.vg-header-icon,.vg-side-item,.vg-menu-item,.chip span,.vge-modes button,.vge-targets button,.vge-upload,.cv-job-card,.plan-card,.vg-mini-plans>div,.vg-feature-grid article){transition:background-color .2s,border-color .2s,color .2s,box-shadow .25s,transform .22s var(--cv-ease),translate .22s var(--cv-ease),opacity .2s}
-:is(.primary,.account-button,.secondary-btn,.cv-job-save,.vg-side-item,.vg-header-icon):not(:disabled):active{transform:scale(.98);translate:0 0}
-.logo .cv-mark{transition:transform .35s var(--cv-ease)}.logo:hover .cv-mark{transform:rotate(-8deg) scale(1.07)}
-:is(input,select,textarea):focus-visible{transition:border-color .18s,box-shadow .18s}
-@media(hover:hover) and (pointer:fine){:is(.cv-job-card,.vg-ai-features>div,.vg-mini-plans>div,.vg-feature-grid article,.plan-card):hover{border-color:var(--cv-hover-line);box-shadow:var(--cv-elevation)}:is(.primary,.account-button,.secondary-btn,.cv-job-save):not(:disabled):hover{translate:0 -2px}.vg-side-item:hover svg{transform:translateX(2px)}.vg-side-item svg{transition:transform .2s}}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.vg-side-item:hover,.vg-header-icon:hover{transform:none}}
+:where(html[data-cv-motion="full"]) #public-landing .vg-landing-top::before{animation:cv5-halo 9s ease-in-out 2}
+:where(html[data-cv-motion="full"]) #vg-shell :is(.profile-view,.admin-view,#cv-jobs-panel,#vg-ai-panel):not([hidden]),:where(html[data-cv-motion="full"]) #app-content:not([hidden]),:where(html[data-cv-motion="full"]) .vg-short-info,:where(html[data-cv-motion="full"]) .security-panel{animation:cv5-enter .42s var(--cv-ease) both}
+:where(html[data-cv-motion="full"]) .vg-profile-dropdown:not([hidden]){animation:cv5-menu .23s var(--cv-ease) both}
+:where(html[data-cv-motion="full"]) .cv-job-tag[data-status=done],:where(html[data-cv-motion="full"]) .cv-job-tag[data-status=cancelled],:where(html[data-cv-motion="full"]) .cv-job-tag[data-status=error]{animation:cv5-status .3s var(--cv-ease) both}
+:where(html[data-cv-motion="full"]) :is(.primary,.account-button,.secondary-btn,.cv-job-save,.vg-header-icon,.vg-side-item,.vg-menu-item,.chip span,.vge-modes button,.vge-targets button,.vge-upload,.cv-job-card,.plan-card,.vg-mini-plans>div,.vg-feature-grid article){transition:background-color .2s,border-color .2s,color .2s,box-shadow .25s,transform .22s var(--cv-ease),translate .22s var(--cv-ease),opacity .2s}
+:where(html[data-cv-motion="full"]) :is(.primary,.account-button,.secondary-btn,.cv-job-save,.vg-side-item,.vg-header-icon):not(:disabled):active{transform:scale(.98);translate:0 0}
+:where(html[data-cv-motion="full"]) .logo .cv-mark{transition:transform .35s var(--cv-ease)}
+:where(html[data-cv-motion="full"]) .logo:hover .cv-mark{transform:rotate(-8deg) scale(1.07)}
+:where(html[data-cv-motion="full"]) :is(input,select,textarea):focus-visible{transition:border-color .18s,box-shadow .18s}
+@media(hover:hover) and (pointer:fine){:where(html[data-cv-motion="full"]) :is(.cv-job-card,.vg-ai-features>div,.vg-mini-plans>div,.vg-feature-grid article,.plan-card):hover{border-color:var(--cv-hover-line);box-shadow:var(--cv-elevation)}
+:where(html[data-cv-motion="full"]) :is(.primary,.account-button,.secondary-btn,.cv-job-save):not(:disabled):hover{translate:0 -2px}
+:where(html[data-cv-motion="full"]) .vg-side-item:hover svg{transform:translateX(2px)}
+:where(html[data-cv-motion="full"]) .vg-side-item svg{transition:transform .2s}}
+:where(html[data-cv-motion="reduced"]) *,:where(html[data-cv-motion="reduced"]) *::before,:where(html[data-cv-motion="reduced"]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:where(html[data-cv-motion="reduced"]) .vg-side-item:hover,:where(html[data-cv-motion="reduced"]) .vg-header-icon:hover{transform:none}
 
 /* Restore the original continuous platform carousel, independent of other UI motion. */
 .vg-platforms .vg-platform-track{animation:vg-platform-scroll 26s linear infinite!important;animation-play-state:running!important;}

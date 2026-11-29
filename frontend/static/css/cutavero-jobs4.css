@@ -26,4 +26,4 @@
 .cv-jobs-empty{text-align:center;padding:2.5rem 1rem;}.cv-jobs-empty .primary{width:auto;margin:.5rem auto 0;}
 #cv-jobs-panel [hidden],#cv-work-loader [hidden]{display:none!important;}
 @media(max-width:720px){.cv-jobs-label{display:none;}.vg-sidebar nav{flex-wrap:wrap;}.vg-side-item{flex:1 1 25%;}.cv-jobs-heading{flex-wrap:wrap;}.cv-jobs-stats>div{padding:.75rem .6rem;}.cv-jobs-stats span{font-size:.72rem;}.cv-job-card{padding:.9rem;}.cv-job-top{gap:.45rem;}.cv-job-tag{padding:.3rem .45rem;}}
-@media(prefers-reduced-motion:reduce){.cv-job-track span{animation:none!important;transition:none!important;}}
+:where(html[data-cv-motion="reduced"]) .cv-job-track span{animation:none!important;transition:none!important;}

@@ -32,7 +32,7 @@ async function accountRequest(path, body, silent = false) {
     body: body === undefined ? undefined : JSON.stringify(body), cache:'no-store'
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+  if (!response.ok) { const error=new Error(data.error || `Request failed (${response.status}).`); error.status=response.status; throw error; }
   return data;
   } finally { end(); }
 }
@@ -103,6 +103,7 @@ function renderAccountView() {
     accountEl('pending-copy').textContent = u.status === 'pending' ? 'Your registration has been received. Once an administrator approves your account, select Refresh status to access the tools.' : 'Your account is not approved for access. Contact the administrator if you need assistance.';
   }
   syncDashboardNavigation();
+  window.cvRoute?.sync();
   window.cvLoading?.sync();
   window.vgSyncAi?.();
   window.vgSyncGift?.();
@@ -112,7 +113,6 @@ function syncAccountSummary(u) {
   accountEl('cv-public-nav').hidden = true;
   document.body.dataset.cvPage='workspace';
   document.title='Cutavero — Create beyond the frame';
-  try { history.replaceState(null,'','/'); } catch (_) {}
   accountEl('public-landing').hidden = true;
   accountEl('login-panel').hidden = true; accountEl('account-panel').hidden = false;
   const admin = u.role === 'admin', plan = accountPlans[u.plan] || accountPlans.free;
@@ -129,7 +129,7 @@ function syncAccountSummary(u) {
 // Startup is part of authentication: no optional external script to skip it.
 async function enterCutavero(u) {
   const splash = accountEl('cv-startup'), status = accountEl('cv-startup-status');
-  const reduced = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.dataset.cvMotion === 'reduced';
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
   if (!splash || !status) { syncAccountSummary(u); return; }
   splash.classList.remove('cv-startup-exit');
@@ -155,9 +155,9 @@ async function enterCutavero(u) {
 }
 function preventStartupCancel(e) { e.preventDefault(); }
 async function showAccount(u, announceRelease = false) {
-  if (announceRelease) await enterCutavero(u);
+  if (announceRelease) { window.cvSession?.remember(accessToken); window.cvRoute?.prepare(u); await enterCutavero(u); }
   else syncAccountSummary(u);
-  if (announceRelease) { window.vgShowReleaseNotes?.(u); window.vgSyncGift?.(true); }
+  if (announceRelease) { window.vgShowReleaseNotes?.(u); window.vgSyncGift?.(true); if(settingsView)window.cvRestoreSupport?.();if(adminView)window.cvAdminTab?.select(window.cvAdminTab.current); }
   refreshNotificationCount();
   if (settingsView) loadSettings();
   if (notificationsView) loadNotifications();
@@ -190,12 +190,13 @@ accountEl('login-form').onsubmit = async e => {
 accountEl('refresh-account').onclick = async () => {
   const btn = accountEl('refresh-account'); btn.disabled = true;
   try { await showAccount((await accountRequest('auth/me')).user); }
-  catch(e) { accountEl('account-limits').textContent = e.message; accountEl('account-limits').hidden = false; aiView = false; accountEl('vg-ai-panel').hidden = true; accountEl('app-content').hidden = true; accountEl('admin-panel').hidden = true; accountEl('pending-panel').hidden = true; accountEl('open-admin').hidden = true; activeUser = null; jobsView = false; accountEl('cv-jobs-panel').hidden = true; window.cvLoading?.sync(); window.vgSyncAi?.(); window.vgSyncGift?.(); settingsView = false; notificationsView = false; accountEl('settings-panel').hidden = true; accountEl('notifications-panel').hidden = true; accountEl('open-settings').hidden = true; accountEl('open-notifications').hidden = true; adminView = false; profileView = false; plansView = false; plansSequence++; reviewSequence++; accountEl('plans-panel').hidden = true; accountEl('open-plans').hidden = true; usageRequestId++; accountEl('profile-panel').hidden = true; accountEl('open-profile').hidden = true; accountEl('profile-data').hidden = true; refreshMembershipControls(); syncDashboardNavigation(); }
+  catch(e) { if(e.status===401) { window.cvSession?.expired(); return; } accountEl('account-limits').textContent = e.message; accountEl('account-limits').hidden = false; }
   finally { btn.disabled = false; }
 };
 accountEl('logout-account').onclick = async () => {
+  window.cvSession?.clear();
   try { await accountRequest('auth/logout',{}); } catch(e) { alert('Server logout failed; session expires within 24 hours.'); }
-  finally { accessToken = ''; await window.cvFirebase?.signOut(); location.assign('/'); }
+  finally { accessToken = ''; window.cvSession?.clear(); await window.cvFirebase?.signOut(); location.replace('/'); }
 };
 function makeNode(tag, cls, value) { const el = document.createElement(tag); if(cls) el.className = cls; if(value !== undefined) el.textContent = value; return el; }
 function renewalAvailable(u) {

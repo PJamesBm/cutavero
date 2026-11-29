@@ -48,4 +48,4 @@
 #login-panel :is(button):disabled {cursor:wait;opacity:.6;}
 @media (max-width:800px) {#public-landing #login-panel {max-width:none;}}
 @media (max-width:480px) {#public-landing #login-panel {padding:18px 14px;border-radius:18px;}#login-panel .cv-auth-links {gap:0 12px;}#login-panel .cv-auth-links button {min-height:40px;}#login-panel #cv-admin-login,#login-panel #cv-link summary {min-height:40px;}#login-panel #cv-google {font-size:.88rem;}}
-@media (prefers-reduced-motion:reduce) {#login-panel #cv-link summary svg {transition:none;}}
+:where(html[data-cv-motion="reduced"]) #login-panel #cv-link summary svg{transition:none;}

@@ -13,4 +13,4 @@
 #cv-info-back{width:100%;margin-top:8px}
 @media(max-width:800px){#public-landing .vg-cta a{font-size:.92rem;min-height:48px;padding:.75rem 1rem}}
 @media(max-width:420px){#public-landing .vg-cta a{flex:1 1 auto}}
-@media(prefers-reduced-motion:no-preference){#cv-info-dialog[open]{animation:vg11-dialog .26s cubic-bezier(.2,.75,.25,1) backwards}}
+:where(html[data-cv-motion="full"]) #cv-info-dialog[open]{animation:vg11-dialog .26s cubic-bezier(.2,.75,.25,1) backwards}
