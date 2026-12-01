@@ -329,6 +329,7 @@ def file(job_id):
 # AI enhancement: authenticated plan entitlement and persisted daily quotas.
 from . import ai_service, ai_trial, upload_cancel
 from .ai_limits import POLICIES, MIB, probe, output_dimensions
+from .ai_models import MODEL_REVISION
 import shutil
 import os
 
@@ -354,7 +355,7 @@ def upscale_status():
     return jsonify(enabled=key is not None, tier=key, policy=POLICIES.get(key),
                    remaining=ai_service.remaining(g.user,key) if key else 0,
                    job_id=ai_service.current(g.user["id"]),
-                   members_enabled=os.environ.get('VIDEOGRAB_AI_MEMBERS_ENABLED')=='1')
+                   members_enabled=os.environ.get('VIDEOGRAB_AI_MEMBERS_ENABLED')=='1', model_revision=MODEL_REVISION)
 
 
 @api.post("/upscale")

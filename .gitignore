@@ -1,50 +1,52 @@
-# Secrets and local deployments
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Downloaded files
+downloads/*
+!downloads/.gitkeep
+
+# Environment variables
 .env
 .env.*
 !.env.example
-.vercel/
-*.pem
-*.key
-*.p12
-*.pfx
-*service-account*.json
-*serviceAccount*.json
-*credentials*.json
-# Runtime state and private media
-/data/
-/downloads/
-**/clips/
-**/output/
-*.sqlite
-*.sqlite3
-*.sqlite*
-*.db
-*.db-*
+
+# Logs
 *.log
-*.zip
-*.tar
-*.tar.gz
-*.bak
-/backups/
-*.mp4
-*.mkv
-*.mov
-*.webm
-*.mp3
-*.m4a
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# AI model weights and compiled models
 *.pth
 *.pt
 *.onnx
+*.engine
 *.safetensors
-# Tooling
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+x4plus-fp16-192.ts
+
+# Private data and deployment files
+*.sqlite3
+*.db
+*.pem
+*.key
+*.bak
+.vercel/
+data/
+*.tar
+*.tar.gz
+*.zip
+
+# Runtime files
 node_modules/
-.pytest_cache/
-.mypy_cache/
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+heartbeat.txt

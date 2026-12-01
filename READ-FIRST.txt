@@ -1,0 +1,13 @@
+CUTAVERO CONSOLIDATED SOURCE
+
+Frontend: confirmed production frontend from videograb.
+Backend: extracted from running videograb-app container.
+Image: cutavero:realbasicvsr-rc-1f827f0f066a-startup
+
+Database and Docker image backups are stored separately.
+Private environment configuration is not included intentionally.
+Original folders remain unchanged.
+
+The release Dockerfiles may require existing base images.
+Independent rebuilding has not yet been verified.
+Do not replace the live installation with this folder without testing.

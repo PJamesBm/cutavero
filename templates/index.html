@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Download videos in high quality</h1>
+  <p class="sub">Paste a link, check which qualities really exist, and save the file as MP4 or audio. Up to 4K when the source offers it.</p>
+  <form id="analyze-form" class="url-bar" novalidate>
+    <label class="sr" for="url-input">Video link</label>
+    <input id="url-input" type="url" placeholder="Paste a video link here" autocomplete="off" required>
+    <button id="analyze-btn" type="submit">Analyze</button>
+  </form>
+  <p id="error" class="error" role="alert" hidden></p>
+</section>
+
+<section id="loading" class="panel" hidden>
+  <div class="spinner" aria-hidden="true"></div><span>Reading the link...</span>
+</section>
+
+<section id="preview" class="panel preview" hidden>
+  <div class="thumb"><img id="thumb" alt="" hidden><div id="thumb-empty">No preview</div></div>
+  <div class="info">
+    <h2 id="title"></h2>
+    <p class="meta"><span id="source"></span><span id="duration"></span></p>
+    <div class="tabs" role="tablist" id="mode-tabs">
+      <button type="button" role="tab" data-mode="video" aria-selected="true">Video (MP4)</button>
+      <button type="button" role="tab" data-mode="audio" aria-selected="false">Audio only</button>
+    </div>
+    <fieldset class="options"><legend class="sr">Quality</legend><div id="options"></div></fieldset>
+    <button id="download-btn" type="button" class="primary">Download</button>
+    <div id="progress" class="progress" hidden>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <p id="progress-msg" aria-live="polite"></p>
+      <a id="save-link" class="primary link-btn" href="#" hidden>Save file</a>
+    </div>
+  </div>
+</section>
+
+<section id="upscale" class="panel upscale">
+  <h2>Upscale a video you already have</h2>
+  <p class="muted">Upload a low-resolution clip and get a larger, cleaner copy. Upscaling enlarges and sharpens what is there; it can't add detail that was never recorded.</p>
+  <form id="upscale-form">
+    <label class="file-drop"><input type="file" id="file-input" accept="video/*,.mkv"><span id="file-name">Choose a video file</span></label>
+    <fieldset class="options"><legend class="sr">Target size</legend>
+      <div id="target-options">
+        <label class="chip"><input type="radio" name="target" value="720"><span>720p HD</span></label>
+        <label class="chip"><input type="radio" name="target" value="1080" checked><span>1080p Full HD</span></label>
+        <label class="chip"><input type="radio" name="target" value="1440"><span>1440p 2K</span></label>
+        <label class="chip"><input type="radio" name="target" value="2160"><span>2160p 4K</span></label>
+      </div>
+    </fieldset>
+    <button id="upscale-btn" type="submit" class="primary">Upscale</button>
+  </form>
+  <p id="up-error" class="error" role="alert" hidden></p>
+  <div id="up-progress" class="progress" hidden>
+    <div class="bar"><div id="up-fill"></div></div>
+    <p id="up-msg" aria-live="polite"></p>
+    <a id="up-save" class="primary link-btn" href="#" hidden>Save file</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/main.js') }}"></script>{% endblock %}

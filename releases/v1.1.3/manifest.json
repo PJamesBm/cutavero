@@ -1,0 +1,45 @@
+{
+  "build": "v1.1.3-ai-restoration-20261130",
+  "files": {
+    "index.html": {
+      "before": "0083f2a1fc9b643e318d37aa97476a18366f51499f22159920523e1ff92735eb",
+      "after": "c15ec11599169f2343cfa83d09d7c568e3861a6845b7827b7ddf409c708f3ab1"
+    },
+    "signin.html": {
+      "before": "f1eb8fe88d3ce9809a5ee6a6d808b33c2b2404a2d9f71fb6f7651028f04a4499",
+      "after": "464e0224afef0103659da71850946a6af4f341d7d8e5b192d69884953e4aa92f"
+    },
+    "signup.html": {
+      "before": "9dda7adfdfa902c7636323d9162f728e01d91023483c6aff8d7e269dc155ace8",
+      "after": "b1270cd7d773e511b63702451897a640e673bda74eff1c6c347cd1188115618c"
+    },
+    "admin-login.html": {
+      "before": "f0448b32be9713453edc0d70895f48161f1e4068f045b4968d1ed6716f4c664c",
+      "after": "437760f03702c601b7ef2688133010ec1bc040cbbf4815973797f379c05d936a"
+    },
+    "security.html": {
+      "before": "f913e0d4aa7c695fa93263540433a4d071ce5d57d3b02a16988ccbf06a1f8b96",
+      "after": "3782b68411414e1a517d059fb0f144f87774794d69223a54c208b136e5adb45e"
+    },
+    "static/js/ai-enhance-v113.js": {
+      "before": null,
+      "after": "eb340c5ac36f9aff5b49d0b752a0fbf7d96e19240f692736dd5de2ed63608494"
+    },
+    "static/js/accounts-v113.js": {
+      "before": null,
+      "after": "409a520ebdbf5698c28c0f1db924436e86bba28a248084cec57148d9122c405e"
+    },
+    "static/js/release-notes-v113.js": {
+      "before": null,
+      "after": "40b88233aed5aef481ce3b8b6883e64ee530cb0e2bc6d6c65907045cd2aca9d1"
+    },
+    "static/css/ai-membership-v113.css": {
+      "before": null,
+      "after": "8c3b40eb0cf945301dd2f14c69f62d50f856e4f1a7f562e282a2415cc91e67fe"
+    },
+    "cutavero-build.json": {
+      "before": null,
+      "after": "acdca58abe8819d12a64febdd491a0db31e2abf9814b331462222daafdad4e27"
+    }
+  }
+}

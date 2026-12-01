@@ -4,7 +4,7 @@
 <head>
 
   <meta charset="utf-8">
-  <meta name="videograb-ui-build" content="v1.1.2-cutavero-release14">
+  <meta name="videograb-ui-build" content="v1.1.3-ai-restoration-20261130">
 
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
@@ -41,21 +41,23 @@
   <link rel="stylesheet" href="/static/css/ai-gift.css?v=1.1-release-gift6">
   <script src="/static/js/theme.js?v=stability12"></script>
 
-  <link rel="stylesheet" href="/static/css/processing-controls.css?v=1.1-final8">
-  <link rel="stylesheet" href="/static/css/public-landing.css?v=1.1-release-final9">
-  <link rel="stylesheet" href="/static/css/landing-wide.css?v=1.1-release-final10">
-  <link rel="stylesheet" href="/static/css/motion.css?v=stability12">
+  <link rel="stylesheet" href="/static/css/final8.css?v=1.1-final8">
+  <link rel="stylesheet" href="/static/css/final9.css?v=1.1-release-final9">
+  <link rel="stylesheet" href="/static/css/final10.css?v=1.1-release-final10">
+  <link rel="stylesheet" href="/static/css/final11-motion.css?v=stability12">
 <link rel="icon" type="image/svg+xml" href="/static/img/cutavero.svg">
 <link rel="stylesheet" href="/static/css/cutavero-brand.css?v=1">
-<link rel="stylesheet" href="/static/css/loading.css?v=stability12">
-<link rel="stylesheet" href="/static/css/jobs.css?v=stability12">
-<link rel="stylesheet" href="/static/css/design-tokens.css?v=stability12">
-<link rel="stylesheet" href="/static/css/firebase-auth.css">
-<link rel="stylesheet" href="/static/css/auth-forms.css?v=stability12">
-<link rel="stylesheet" href="/static/css/auth-pages.css?v=stability12">
-<link rel="stylesheet" href="/static/css/auth-navigation.css?v=stability12">
-<link rel="stylesheet" href="/static/css/signup-button.css">
-<link rel="stylesheet" href="/static/css/session-and-motion.css?v=12">
+<link rel="stylesheet" href="/static/css/cutavero-loading3.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-jobs4.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-polish6.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-firebase7.css">
+<link rel="stylesheet" href="/static/css/cutavero-auth-polish8.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-auth-pages9.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-auth-fix10.css?v=stability12">
+<link rel="stylesheet" href="/static/css/cutavero-signup-contrast11.css">
+<link rel="stylesheet" href="/static/css/cutavero-stability12.css?v=12">
+<link rel="stylesheet" href="/static/css/ai-membership-v113.css">
+  <link rel="stylesheet" href="/static/css/landing-cinematic.css?v=1">
 </head>
 
 <body data-cv-page="home">
@@ -64,7 +66,7 @@
 
   <header class="nav">
 
-    <a class="logo" href="/" aria-label="Cutavero home"><img class="cv-mark" src="/static/img/cutavero.svg" alt="" width="32" height="32"><span class="cv-wordmark">cutavero<span class="cv-dot">.</span></span> <span class="vg-version">v1.1.2</span></a>
+    <a class="logo" href="/" aria-label="Cutavero home"><img class="cv-mark" src="/static/img/cutavero.svg" alt="" width="32" height="32"><span class="cv-wordmark">cutavero<span class="cv-dot">.</span></span> <span class="vg-version">v1.1.3</span></a>
 
     <div id="server-status"
          class="server-status"
@@ -130,7 +132,7 @@
     <div id="public-landing" class="vg-landing">
       <div class="vg-landing-top">
         <div class="vg-intro">
-          <div class="vg-kicker">CUTAVERO / V1.1.2</div>
+          <div class="vg-kicker">CUTAVERO / V1.1.3</div>
           <h1>Create beyond<br><em>the frame.</em></h1>
           <p class="vg-lead">Your all-in-one video workspace. Download, trim, extract audio and enhance your videos with AI — with more creative tools on the horizon.</p>
           <div class="vg-cta"><a id="landing-signup" class="primary" href="/signup.html">Create free account</a><a id="landing-login" class="account-button" href="/signin.html">Sign in</a></div>
@@ -202,11 +204,11 @@
           <article><h3>Video downloads</h3><p>Save supported, authorized media at available source qualities.</p></article>
           <article><h3>Visual trimming</h3><p>Preview clips and select the exact range you want to keep.</p></article>
           <article><h3>Audio extraction</h3><p>Export audio in MP3 or M4A when supported.</p></article>
-          <article><h3>AI enhancement</h3><p>Restore quality or upscale to 4K within your membership or trial limits.</p></article>
+          <article><h3>AI enhancement</h3><p>Adaptive video restoration: RealBasicVSR for supported low-resolution landscape footage, with Real-ESRGAN for other sources. Restore or upscale within your access limits, up to 4K output.</p></article>
         </div>
       </section>
       <section class="vg-benefits cv-roadmap" aria-labelledby="cv-roadmap-title"><div class="vg-section-heading"><div class="vg-kicker">WHAT'S NEXT</div><h2 id="cv-roadmap-title">More ways to create.</h2><p>Our next chapter is focused on creative video tools.</p></div><div class="vg-feature-grid"><article><span class="cv-roadmap-status">PLANNED</span><h3>Cutavero Clips</h3><p>AI clip editing, highlight detection and reframing.</p></article><article><span class="cv-roadmap-status">IN DEVELOPMENT</span><h3>Cutavero Motion</h3><p>AI frame interpolation. Planned support up to 140 FPS, subject to testing.</p></article><article><span class="cv-roadmap-status">EXPLORING</span><h3>Cutavero Studio</h3><p>A future full video editor. Features and release timing are not confirmed.</p></article></div></section>
-      <section class="vg-plan-preview"><div><div class="vg-kicker">MEMBERSHIPS</div><h2>Start free. Grow at your pace.</h2><p>Start with free media tools. Request Plus or Pro through a private membership inquiry. Access is manually approved; no online checkout.</p></div><div class="vg-mini-plans"><div><strong>Free</strong><span>500 MiB · 5 jobs/day</span></div><div><strong>Plus</strong><span>1 AI job/day · 1080p</span></div><div><strong>Pro</strong><span>3 AI jobs/day · 4K</span></div></div></section>
+      <section class="vg-plan-preview"><div><div class="vg-kicker">MEMBERSHIPS</div><h2>Start free. Grow at your pace.</h2><p>Start with free media tools. Plus and Pro offer AI restoration when enabled, with plan-specific output limits. High-quality mode adapts to the source; processing times vary. Request membership privately; access is manually approved, with no online checkout.</p></div><div class="vg-mini-plans"><div><strong>Free</strong><span>500 MiB · 5 jobs/day</span></div><div><strong>Plus</strong><span>1 AI job/day · up to 1080p output</span></div><div><strong>Pro</strong><span>3 AI jobs/day · up to 4K output</span></div></div></section>
       <p class="vg-legal">Use Cutavero only with content you own or have permission to process. Availability depends on the source, server capacity and membership.</p>
     </div>
     <section id="settings-panel" class="profile-view" hidden aria-labelledby="settings-title">
@@ -294,7 +296,7 @@
       </div>
     </section>
     <section id="plans-panel" class="profile-view" aria-labelledby="plans-title" hidden>
-      <div class="admin-heading"><div><div class="account-eyebrow">MEMBERSHIPS</div><h2 id="plans-title">Choose your plan</h2><p class="account-intro">Compare membership benefits and limits.</p></div><button id="refresh-plans" class="account-button" type="button">Refresh plans</button></div>
+      <div class="admin-heading"><div><div class="account-eyebrow">MEMBERSHIPS</div><h2 id="plans-title">Choose your plan</h2><p class="account-intro">Compare media tools, restoration modes and plan-specific AI limits.</p></div><button id="refresh-plans" class="account-button" type="button">Refresh plans</button></div>
       <p class="plan-notice">Free access requires administrator approval. For Plus or Pro, submit a private form to the administrator. Memberships are activated manually after arrangements are confirmed. No online checkout or automatic charges.</p>
       <p id="plans-message" class="account-message" role="status" hidden></p>
       <p id="plans-term" class="membership-note"></p><div id="plan-cards" class="plan-grid"></div>
@@ -647,8 +649,8 @@
         <header class="vge-heading">
           <div><span id="vg-enhance-access" class="vg-upscale-status">AI ENHANCEMENT</span>
           <h2 id="vg-enhance-title">Enhance your video</h2>
-          <p class="muted">Restore details, reduce visible artifacts and upscale with AI.</p></div>
-          <span class="vge-engine">Real-ESRGAN</span>
+          <p class="muted">Restore details and reduce visible artifacts with AI. The model adapts to your source and selected mode.</p></div>
+          <span class="vge-engine" aria-live="polite">Adaptive AI</span>
         </header>
         <form id="vg-enhance-form">
           <div class="vge-grid">
@@ -668,8 +670,8 @@
               <div id="vge-mode-label" class="vge-field-label">AI model</div>
               <select id="vg-enhance-mode" hidden aria-hidden="true" tabindex="-1"><option value="fast">Fast AI</option><option value="quality">High-quality AI</option></select>
               <div class="vge-modes" role="group" aria-labelledby="vge-mode-label">
-                <button type="button" data-vge-mode="fast" aria-pressed="true"><strong>Fast AI</strong><span>Lightweight · General x4v3</span></button>
-                <button type="button" data-vge-mode="quality" aria-pressed="false"><strong>High-quality AI</strong><span>Detailed restoration · x2plus</span></button>
+                <button type="button" data-vge-mode="fast" aria-pressed="true"><strong>Fast AI</strong><span>Real-ESRGAN · General x4v3</span></button>
+                <button type="button" data-vge-mode="quality" aria-pressed="false"><strong>High-quality AI</strong><span>Adaptive restoration · checking engine</span></button>
               </div>
               <div id="vge-target-label" class="vge-field-label">Output resolution</div>
               <select id="vg-enhance-target" hidden aria-hidden="true" tabindex="-1"><option value="restore">Restore quality · same resolution</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">2160p (4K)</option></select>
@@ -677,8 +679,8 @@
                 <button type="button" data-vge-target="restore" aria-pressed="true">Original <span>Restore quality</span></button>
                 <button type="button" data-vge-target="480" aria-pressed="false">480p</button><button type="button" data-vge-target="720" aria-pressed="false">720p</button><button type="button" data-vge-target="1080" aria-pressed="false">1080p</button><button type="button" data-vge-target="1440" aria-pressed="false">1440p</button><button type="button" data-vge-target="2160" aria-pressed="false">2160p <span>4K</span></button>
               </div>
-              <p id="vg-enhance-target-info" class="muted" aria-live="polite"></p>
-              <details class="vge-details"><summary>About enhancement</summary><p>AI enhancement is followed by resizing to your selected resolution. Aspect ratio and audio are preserved where supported; output uses constant FPS based on the source average. HDR is not supported. A 4K output does not guarantee native 4K detail.</p></details>
+              <div class="v113-engine-info"><strong>Selected processing engine</strong><p id="vg-enhance-engine-info" aria-live="polite">Checking server capabilities…</p></div><p id="vg-enhance-target-info" class="muted" aria-live="polite"></p>
+              <details class="vge-details"><summary>About enhancement</summary><p>High-quality AI uses RealBasicVSR on supported 144p–480p landscape sources; other inputs use Real-ESRGAN x4plus. Fast AI uses General x4v3. Enhancement may be followed by resizing to your selected resolution. Processing time depends on the source and server load. Aspect ratio and audio are preserved where supported; output uses constant FPS based on the source average. HDR is not supported. A 4K output does not guarantee native 4K detail.</p></details>
             </div>
           </div>
           <div class="vge-actions"><span class="vge-small">Processed on Cutavero’s server GPU.</span><button type="submit" id="vg-enhance-start" class="primary">Enhance video</button></div>
@@ -746,12 +748,12 @@
 
   <dialog id="vg-release-dialog" aria-labelledby="vg-release-title" aria-describedby="vg-release-intro">
     <div class="vgr-top"><span>RELEASE NOTES</span><button id="vg-release-close" type="button" aria-label="Close release notes">×</button></div>
-    <h2 id="vg-release-title">What’s new in v1.1.2</h2>
-    <p id="vg-release-intro">A smoother workspace. Your work stays with you.</p>
+    <h2 id="vg-release-title">What’s new in v1.1.3</h2>
+    <p id="vg-release-intro">Adaptive AI video restoration and clearer membership benefits.</p>
     <div class="vgr-changes">
-      <div><h3>Saved job history</h3><p>Your latest 100 accepted jobs stay with your account, even after signing out or switching devices.</p></div>
-      <div><h3>Cleaner activity</h3><p>See your three most recent jobs in Settings, or open the full Jobs view for details and available downloads.</p></div>
-      <div><h3>Better navigation &amp; motion</h3><p>Refresh without losing a valid session, use Back and Forward, and choose Full motion in Appearance.</p></div>
+      <div><h3>RealBasicVSR restoration</h3><p>High-quality AI uses video-aware restoration for supported 144p–480p landscape inputs. Other sources use the existing Real-ESRGAN engine.</p></div>
+      <div><h3>Clearer enhancement controls</h3><p>See the selected processing engine, output dimensions and the difference between restoration and resizing.</p></div>
+      <div><h3>Membership and launch gift</h3><p>Existing allowances and access remain unchanged. Plan cards now explain AI modes and output limits.</p></div>
     </div>
     <p class="vgr-note">Job records are saved separately from media. Downloadable files remain temporary. AI Frame Interpolation is still coming soon.</p>
     <button id="vg-release-done" type="button" class="primary" autofocus>Continue to Cutavero</button>
@@ -761,7 +763,7 @@
     <div class="vgg-top"><span id="vg-gift-eyebrow">YOUR v1.1 LAUNCH GIFT</span><button type="button" id="vg-gift-close" aria-label="Close gift">×</button></div>
     <div class="vgg-hero"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8Zm0 0h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z"/></svg><strong>4K</strong><span>ONE FREE AI ENHANCEMENT</span></div>
     <h2 id="vg-gift-title">Try AI enhancement. Free.</h2>
-    <p id="vg-gift-copy" class="vgg-copy">Your launch gift: one AI video job with either model, up to 2160p output. No subscription required.</p>
+    <p id="vg-gift-copy" class="vgg-copy">Your launch gift: one AI restoration job with Fast or High-quality AI, up to 2160p output when available. The high-quality engine depends on the source and server capabilities. No subscription required.</p>
     <p class="vgg-copy">Up to 10 seconds, 100 MiB upload, 720p input and 30 FPS. Output may use AI enhancement followed by resizing. Accepted jobs count even if cancelled or unsuccessful.</p>
     <p id="vg-gift-expiry"></p><p id="vg-gift-error" role="alert"></p>
     <button id="vg-gift-claim" class="primary" type="button">Claim my free AI job</button>
@@ -784,7 +786,7 @@
     <div class="cv-startup-bottom">
       <div class="cv-startup-track" aria-hidden="true"><span></span></div>
       <p id="cv-startup-status" role="status" aria-live="polite">Signed in successfully</p>
-      <p class="cv-startup-version">Cutavero v1.1.2</p>
+      <p class="cv-startup-version">Cutavero v1.1.3</p>
     </div>
   </dialog>
 
@@ -809,22 +811,23 @@
   <!-- JavaScript -->
 
 <script src="/static/js/config.js"></script>
-<script src="/static/js/release-notes.js?v=1.1.2-release14"></script>
-<script src="/static/js/jobs.js?v=history13"></script>
-<script src="/static/js/auth.js?v=stability12"></script>
-<script src="/static/js/firebase-auth.js"></script>
-<script src="/static/js/settings.js?v=history13"></script>
-<script src="/static/js/media-download.js?v=history13"></script>
-<script src="/static/js/trimmer.js?v=history13"></script>
+<script src="/static/js/release-notes-v113.js"></script>
+<script src="/static/js/cutavero-jobs4.js?v=history13"></script>
+<script src="/static/js/accounts-v113.js"></script>
+<script src="/static/js/cutavero-firebase10.js"></script>
+<script src="/static/js/settings-firebase7.js?v=history13"></script>
+<script src="/static/js/main-jobs4.js?v=history13"></script>
+<script src="/static/js/trimmer-jobs4.js?v=history13"></script>
 <script src="/static/js/status.js"></script>
-<script src="/static/js/insights.js?v=history13"></script>
+<script src="/static/js/insights-fix10.js?v=history13"></script>
 <script src="/static/js/dashboard.js?v=1.1-jobs4"></script>
 
-<script src="/static/js/ai-enhance.js?v=history13"></script>
+<script src="/static/js/ai-enhance-v113.js"></script>
 
 <script src="/static/js/ai-gift.js?v=1.1-release-gift6"></script>
-<script src="/static/js/ui-motion.js?v=stability12"></script>
-<script src="/static/js/session-navigation.js?v=12"></script>
+<script src="/static/js/cutavero-polish5.js?v=stability12"></script>
+<script src="/static/js/cutavero-session12.js?v=12"></script>
+  <script defer src="/static/js/landing-cinematic.js?v=1"></script>
 </body>
 
 </html>
