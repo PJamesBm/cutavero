@@ -98,9 +98,15 @@ def cancel(job_id, owner):
 
 
 def temperature():
-    # Do not silently run without temperature monitoring in the administrator beta.
-    out = subprocess.check_output(['nvidia-smi','--query-gpu=temperature.gpu','--format=csv,noheader,nounits'], text=True, timeout=5)
-    return max(int(x.strip()) for x in out.splitlines() if x.strip())
+    # Fresh direct NVIDIA reading; no Windows heartbeat or cached fallback.
+    out = subprocess.check_output(
+        ['nvidia-smi', '--query-gpu=temperature.gpu', '--format=csv,noheader,nounits'],
+        text=True, timeout=3,
+    )
+    values = [int(line.strip()) for line in out.splitlines() if line.strip()]
+    if not values or any(not 0 <= value <= 120 for value in values):
+        raise RuntimeError('Invalid NVIDIA GPU temperature reading')
+    return max(values)
 
 
 def run(job_id, root, mode, target, key):
@@ -119,7 +125,7 @@ def run(job_id, root, mode, target, key):
         try: temp = temperature()
         except Exception:
             failure='GPU temperature monitoring unavailable. AI job stopped.'; raise
-        if temp >= 85:
+        if temp >= (80 if os.environ.get("CUTAVERO_LOCAL_TRT_MONITOR") == "1" else 85):
             failure='GPU is too warm. Let the laptop cool before trying again.'; raise RuntimeError('temperature')
         jobs.update(job_id,status='processing',progress=1,message='Starting GPU enhancement…')
         worker=Path(__file__).with_name('ai_worker.py')
@@ -138,7 +144,7 @@ def run(job_id, root, mode, target, key):
                         failure='GPU temperature monitoring unavailable. AI job stopped.'; raise
                     if temp>=85:
                         failure='GPU temperature limit reached. AI job stopped.'; raise RuntimeError('temperature')
-                    next_temp=now+5
+                    next_temp=now+(1 if os.environ.get("CUTAVERO_LOCAL_TRT_MONITOR") == "1" else 5)
                 try:
                     state=json.loads((root/'ai-progress.json').read_text())
                     msg=state['message'] + (' · GPU warm' if temp>=80 else '')
@@ -154,6 +160,12 @@ def run(job_id, root, mode, target, key):
             raise RuntimeError('worker exit')
         final=root/'enhanced.mp4'
         if not final.is_file() or not 0<final.stat().st_size<=max_output: raise RuntimeError('invalid output')
+        if os.environ.get('CUTAVERO_LOCAL_TRT_MONITOR') == '1':
+            try:
+                with (root/'worker.log').open('rb') as f:
+                    f.seek(max(0,(root/'worker.log').stat().st_size-4096))
+                    log.warning('Local AI worker: %s',f.read().decode(errors='replace'))
+            except OSError: pass
         # Delete upload and intermediate data; output uses existing signed file endpoint.
         for name in ('input.video','silent.mp4','ai-progress.json','ai-progress.tmp','worker.log'):
             (root/name).unlink(missing_ok=True)

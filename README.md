@@ -1,6 +1,6 @@
 # Cutavero v1.1.2
 
-Cutavero is a video processing workspace with downloading, trimming, audio extraction and GPU-based enhancement. It is currently in private development and controlled beta.
+**Create beyond the frame.** An independent video workspace built in the Philippines, established in 2026. Currently a controlled beta.
 
 ## Features
 
@@ -31,6 +31,6 @@ config.py    Processing configuration
 
 ## Development
 
-See [deployment notes](docs/DEPLOYMENT.md), [contribution workflow](CONTRIBUTING.md) and [changelog](docs/CHANGELOG.md). This repository snapshot uses a localhost API URL, not the owner's production tunnel. Do not deploy it over an existing installation. No database, user media or private credentials are included. Firebase public project identifiers are retained from the existing beta; use your own Firebase project for independent deployments.
+See [deployment notes](docs/DEPLOYMENT.md). This repository snapshot uses a localhost API URL, not the owner's production tunnel. Do not deploy it over an existing installation. No database, user media or private credentials are included. Firebase public project identifiers are retained from the existing beta; use your own Firebase project for independent deployments.
 
 Only process content you own or have permission to use. The beta has not undergone an independent security audit. No open-source license is granted by this snapshot; the owner must decide licensing before public distribution. Third-party components retain their own licenses.
