@@ -27,7 +27,7 @@ navAccount.addEventListener('focusout', e => {
 });
 function currentDashboardPage() {
   if (jobsView) return ['vg-side-jobs','Jobs','cv-jobs-title'];
-  if (aiView) return ['vg-side-ai','AI clip editor','vg-ai-title'];
+  if (aiView) return window.cvStudioEditor==='video' ? ['cv2-side-video','Video editor','cv2-video-title'] : ['vg-side-ai','AI clip editor','vg-ai-title'];
   if (adminView) return ['open-admin','Admin dashboard','admin-title'];
   if (profileView) return ['open-profile','My profile','profile-title'];
   if (plansView) return ['open-plans','Membership plans','plans-title'];
@@ -49,7 +49,7 @@ function syncDashboardNavigation() {
   accountEl('vg-sidebar').hidden = !approved;
   accountEl('vg-shell').classList.toggle('vg-has-sidebar', approved);
   const [id, label] = currentDashboardPage();
-  for (const [button,selected] of [['vg-side-home',id==='vg-open-workspace'],['vg-side-ai',id==='vg-side-ai'],['vg-side-jobs',id==='vg-side-jobs']]) {
+  for (const [button,selected] of [['vg-side-home',id==='vg-open-workspace'],['vg-side-ai',id==='vg-side-ai'],['cv2-side-video',id==='cv2-side-video'],['vg-side-jobs',id==='vg-side-jobs']]) {
     if(selected) accountEl(button).setAttribute('aria-current','page'); else accountEl(button).removeAttribute('aria-current');
   }
   for (const item of navDropdown.querySelectorAll('.vg-menu-item')) {
@@ -58,12 +58,15 @@ function syncDashboardNavigation() {
   }
   accountEl('vg-workspace-nav').hidden = !activeUser || id==='vg-open-workspace';
   accountEl('vg-current-page').textContent = label;
+  accountEl('cv2-clip-view').hidden = window.cvStudioEditor==='video';
+  accountEl('cv2-video-view').hidden = window.cvStudioEditor!=='video';
+  accountEl('vg-ai-panel').setAttribute('aria-labelledby',window.cvStudioEditor==='video'?'cv2-video-title':'vg-ai-title');
   if (navAccount.hidden) closeProfileMenu();
 }
 function focusDashboardPage() {
   if (!activeUser) return;
   const [, , headingId] = currentDashboardPage();
-  const heading = headingId ? accountEl(headingId) : document.querySelector('#app-content .hero h1');
+  const heading = headingId ? accountEl(headingId) : document.querySelector('#app-content .cvws-header h1');
   window.scrollTo({top:0,behavior:'instant'});
   if (heading && heading.getClientRects().length) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
 }
@@ -98,7 +101,12 @@ accountEl('vg-ai-back').onclick = goToWorkspace;
 accountEl('vg-side-ai').onclick = () => {
   if (!currentMembership()) return;
   adminView = profileView = plansView = settingsView = notificationsView = false;
-  jobsView = false; aiView = true; renderAccountView(); closeProfileMenu(); focusDashboardPage();
+  window.cvStudioEditor='clip'; jobsView = false; aiView = true; renderAccountView(); closeProfileMenu(); focusDashboardPage();
+};
+accountEl('cv2-side-video').onclick = () => {
+  if (!currentMembership()) return;
+  adminView = profileView = plansView = settingsView = notificationsView = false;
+  window.cvStudioEditor='video'; jobsView=false; aiView=true; renderAccountView(); closeProfileMenu(); focusDashboardPage();
 };
 const platformRegion = document.querySelector('.vg-platforms');
 if (platformRegion) {

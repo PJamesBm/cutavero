@@ -1,0 +1,14 @@
+:root[data-theme="light"] {color-scheme:light}
+:root[data-theme="dark"] {color-scheme:dark}
+.cv-motion-control {display:none!important}
+.settings-card:has(> .cv-motion-control):not(:has(button,input,textarea,a)) {display:none!important}
+/* One coordinated snapshot dissolve, not competing per-element animations. */
+html.cr-theme-snapshot,html.cr-theme-snapshot body,html.cr-theme-snapshot body * {transition:none!important}
+::view-transition-group(root) {animation-duration:340ms;animation-timing-function:cubic-bezier(.2,.7,.25,1)}
+::view-transition-old(root),::view-transition-new(root) {animation-duration:340ms;animation-timing-function:ease-in-out;mix-blend-mode:normal}
+::view-transition {pointer-events:none}
+/* Fallback for browsers without the View Transition API. */
+html.cr-theme-fade :where(body,header,footer,main,section,article,button,a,input,select,textarea,dialog,.panel,.cv-hero-demo,.cm-window,.cm-frame,.ca-chat,.ca-msg,.vg-side-item,.vg-mini-plans>div) {transition:background-color 360ms ease,color 360ms ease,border-color 360ms ease,box-shadow 360ms ease!important}
+@media not all {html.cr-theme-fade *{transition:none!important}::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:0s!important}}
+
+/* cv-full-motion-v1: site policy is full motion. */

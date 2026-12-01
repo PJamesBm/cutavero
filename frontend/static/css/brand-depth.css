@@ -1,0 +1,37 @@
+/* Scoped brand exhibit; original focus fix stays in brand-story.css. */
+#public-landing .cbd-story { display:block; width:min(100%,1260px); padding:clamp(18px,3vw,40px); border-radius:28px; background:var(--surface); border:1px solid var(--line); overflow:hidden; }
+#public-landing .cbd-head {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 19px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.13em;color:var(--muted);}
+#public-landing .cbd-head .cbs-kicker {margin:0;font-size:10px;}
+#public-landing .cbd-main {display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;gap:clamp(25px,5vw,76px);padding:22px 0;}
+#public-landing .cbd-stage {position:relative;display:grid;place-items:center;min-width:0;min-height:clamp(330px,39vw,510px);isolation:isolate;perspective:1000px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 43%,#6c80e72b,transparent 60%),color-mix(in srgb,var(--surface) 60%,#8395ff 8%);border:1px solid var(--line);}
+#public-landing .cbd-grid {position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse,black 5%,transparent 75%);}
+#public-landing .cbd-halo {position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8b9cff45,transparent 65%);animation:cbd-light 5s ease-in-out infinite alternate;pointer-events:none;}
+#public-landing .cbd-orbit {position:absolute;width:75%;max-width:410px;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:50%;pointer-events:none;}
+#public-landing .cbd-orbit::before {content:'';width:7px;height:7px;position:absolute;top:13%;left:13%;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);}
+#public-landing .cbd-orbit-a {animation:cbd-orbit 18s linear infinite;}
+#public-landing .cbd-orbit-b {width:65%;animation:cbd-orbit-b 23s linear infinite;}
+#public-landing .cbd-tilt {position:relative;width:clamp(138px,19vw,265px);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(var(--cbd-x,0deg)) rotateY(var(--cbd-y,0deg));transition:transform .38s cubic-bezier(.22,.8,.25,1);}
+#public-landing .cbd-object {position:absolute;inset:0;transform-style:preserve-3d;animation:cbd-hover 7s ease-in-out infinite;}
+#public-landing .cbd-layer {position:absolute;inset:3.125%;border-radius:26.6%;background:linear-gradient(125deg,#aab7ff,#5266bc 46%,#303c82);transform:translateZ(var(--z));}
+#public-landing .cbd-layer:first-child {box-shadow:0 24px 46px #19265755;}
+#public-landing .cbd-face {position:absolute;inset:0;transform:translateZ(1px);border-radius:26%;}
+#public-landing .cbd-face img {display:block;width:100%;height:100%;object-fit:contain;}
+#public-landing .cbd-shine {position:absolute;inset:3.125%;border-radius:26.6%;background:linear-gradient(120deg,#ffffff62,transparent 32%,transparent 66%,#ffffff20);box-shadow:inset 0 1px 2px #ffffffb0;pointer-events:none;}
+#public-landing .cbd-stage-foot {position:absolute;bottom:15px;inset-inline:15px;display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;letter-spacing:.12em;}
+#public-landing .cbd-copy {min-width:0;}
+#public-landing .cbd-wordmark {display:block;font-size:clamp(17px,2vw,25px);font-weight:750;letter-spacing:-.07em;color:var(--ink);margin-bottom:20px;}
+#public-landing .cbd-wordmark span {color:var(--accent);}
+#public-landing .cbd-story h2 {font-size:clamp(2.5rem,5vw,4.8rem);font-weight:500;line-height:1;letter-spacing:-.065em;margin:0 0 24px;}
+#public-landing .cbd-copy p {font-size:clamp(.94rem,1.3vw,1.08rem);line-height:1.7;color:var(--muted);margin:0 0 14px;max-width:48ch;}
+#public-landing .cbd-name {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);}
+#public-landing .cbd-name>div {padding:22px 18px 4px;min-width:0;}
+#public-landing .cbd-name>div+div {border-left:1px solid var(--line);}
+#public-landing .cbd-name span {font-size:10px;letter-spacing:.13em;color:var(--accent);display:block;margin-bottom:10px;}
+#public-landing .cbd-name strong {font-size:clamp(1.15rem,2.2vw,1.8rem);font-weight:500;letter-spacing:-.04em;color:var(--ink);}
+#public-landing .cbd-name p {color:var(--muted);font-size:.85rem;line-height:1.5;margin:7px 0 0;}
+@keyframes cbd-hover {0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-23deg)}50%{transform:translateY(-17px) rotateX(5deg) rotateY(-9deg)}}
+@keyframes cbd-orbit {from{transform:rotateX(67deg) rotateZ(0deg)}to{transform:rotateX(67deg) rotateZ(360deg)}}
+@keyframes cbd-orbit-b {from{transform:rotateY(66deg) rotateZ(0deg)}to{transform:rotateY(66deg) rotateZ(-360deg)}}
+@keyframes cbd-light {to{transform:scale(1.18);opacity:.7}}
+@media(max-width:760px){#public-landing .cbd-main{grid-template-columns:minmax(0,1fr);gap:25px;}#public-landing .cbd-stage{min-height:310px;}#public-landing .cbd-name>div{padding:15px 8px 4px;}#public-landing .cbd-name p{font-size:.78rem;}#public-landing .cbd-name span{font-size:8px;letter-spacing:.08em;}#public-landing .cbd-name strong{font-size:clamp(.95rem,4vw,1.2rem);}}
+@media(max-width:350px){#public-landing .cbd-head{font-size:8px;}#public-landing .cbd-stage{min-height:260px;}}
