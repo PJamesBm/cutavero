@@ -1,0 +1,24 @@
+/* Brand story and static heading focus polish. */
+#app-content .cvws-header h1[tabindex="-1"]:focus,
+#vg-shell :is(#vg-ai-panel,#cv-jobs-panel) :is(h1,h2)[tabindex="-1"]:focus { outline:none!important; box-shadow:none!important; }
+#public-landing .cbs-story { margin:clamp(70px,10vw,150px) auto; width:min(100%,1180px); padding:clamp(24px,5vw,66px); border:1px solid var(--line); border-radius:32px; background:var(--surface); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,6vw,90px); align-items:center; overflow:hidden; }
+#public-landing .cbs-copy {min-width:0;}
+#public-landing .cbs-kicker {font-size:.72rem;font-weight:650;letter-spacing:.16em;color:var(--accent);margin-bottom:18px;}
+#public-landing .cbs-story h2 {font-family:inherit;font-size:clamp(2rem,4.4vw,4.2rem);font-weight:500;line-height:1.04;letter-spacing:-.055em;color:var(--ink);margin:0 0 24px;}
+#public-landing .cbs-copy p {font-size:clamp(.94rem,1.4vw,1.1rem);line-height:1.75;color:var(--muted);margin:0 0 18px;max-width:54ch;}
+#public-landing .cbs-name {display:flex;flex-wrap:wrap;gap:10px; margin-top:28px;}
+#public-landing .cbs-name span {padding:12px 15px;border-top:1px solid var(--line);flex:1;min-width:100px;color:var(--muted);font-size:.8rem;}
+#public-landing .cbs-name b {display:block;font-size:1.25rem;color:var(--ink);margin-bottom:4px;}
+#public-landing .cbs-visual {position:relative;isolation:isolate;display:grid;place-items:center;min-height:350px;perspective:900px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 19%,transparent),transparent 70%);}
+#public-landing .cbs-ring {position:absolute;width:82%;max-width:350px;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:50%;transform:rotateX(58deg) rotateZ(-24deg);animation:cbs-orbit 14s linear infinite;pointer-events:none;}
+#public-landing .cbs-ring::after {content:'';position:absolute;left:14%;top:12%;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px var(--accent);}
+#public-landing .cbs-ring.cbs-ring-two {width:70%;transform:rotateY(60deg) rotateZ(24deg);animation:cbs-orbit-two 19s linear infinite;}
+#public-landing .cbs-mark {position:relative;width:clamp(108px,15vw,186px);aspect-ratio:1;transform-style:preserve-3d;animation:cbs-float 5.4s ease-in-out infinite;}
+#public-landing .cbs-mark img {position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 25px #222b5f35);}
+#public-landing .cbs-mark img:first-child {transform:translate3d(0,14px,-26px);opacity:.38;filter:brightness(.7);}
+#public-landing .cbs-mark img:nth-child(2) {transform:translate3d(0,7px,-13px);opacity:.7;filter:brightness(.85);}
+#public-landing .cbs-visual small {position:absolute;bottom:5px;font:600 .65rem/1.4 inherit;letter-spacing:.15em;color:var(--muted);text-align:center;}
+@keyframes cbs-float {0%,100%{transform:translateY(0) rotateY(-9deg) rotateX(5deg)}50%{transform:translateY(-13px) rotateY(9deg) rotateX(-4deg)}}
+@keyframes cbs-orbit {to{transform:rotateX(58deg) rotateZ(336deg)}}
+@keyframes cbs-orbit-two {to{transform:rotateY(60deg) rotateZ(384deg)}}
+@media(max-width:760px){#public-landing .cbs-story{grid-template-columns:minmax(0,1fr);border-radius:22px;gap:16px;}#public-landing .cbs-visual{min-height:260px;grid-row:1;}#public-landing .cbs-copy p{max-width:none;}}

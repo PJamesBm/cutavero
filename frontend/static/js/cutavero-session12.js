@@ -6,7 +6,7 @@
   const read=()=>{try{return sessionStorage.getItem(key)||'';}catch(_){return '';}};
   const remember=token=>{try{sessionStorage.setItem(key,token);}catch(_){} };
   const clear=()=>{try{sessionStorage.removeItem(key);}catch(_){} };
-  const validRoute=/^(workspace|jobs|clips|profile|plans|settings|notifications|admin(?:\/(?:accounts|analytics|transactions|support))?)$/;
+  const validRoute=/^(workspace|jobs|clips|video-editor|profile|plans|settings|notifications|admin(?:\/(?:accounts|analytics|transactions|support))?)$/;
   const requested=()=>{const hash=location.hash.slice(1);return validRoute.test(hash)?hash:'workspace';};
   let restoring=false, replaying=false, lastRoute='', running=false;
   function routeFor(u,path){
@@ -20,11 +20,11 @@
   function current(){
     if(adminView)return 'admin/'+(window.cvAdminTab?.current||'accounts');
     if(profileView)return 'profile';if(plansView)return 'plans';if(settingsView)return 'settings';
-    if(notificationsView)return 'notifications';if(aiView)return 'clips';if(jobsView)return 'jobs';return 'workspace';
+    if(notificationsView)return 'notifications';if(aiView)return window.cvStudioEditor==='video'?'video-editor':'clips';if(jobsView)return 'jobs';return 'workspace';
   }
   function flags(path){
     adminView=path.startsWith('admin/');profileView=path==='profile';plansView=path==='plans';settingsView=path==='settings';
-    notificationsView=path==='notifications';aiView=path==='clips';jobsView=path==='jobs';
+    notificationsView=path==='notifications';aiView=path==='clips'||path==='video-editor';window.cvStudioEditor=path==='video-editor'?'video':'clip';jobsView=path==='jobs';
   }
   function write(path,replace){
     if(location.pathname==='/'&&location.hash==='#'+path)return;
