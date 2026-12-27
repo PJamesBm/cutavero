@@ -15,6 +15,6 @@ Do not push directly to `main`, force-push shared branches, rewrite release tags
 
 ## Development data and security
 
-Use your own local `.env`, separate Firebase project, separate Docker container and volume, and test accounts. The example API URL is local. Do not copy production databases, API tokens, `.vercel` configuration, tunnel addresses or private media. Never commit secrets, including in screenshots or logs. Report suspected security issues privately to the maintainer.
+Use your own local `.env`, separate Firebase project, separate Docker container and volume, and test accounts. `frontend/static/js/config.js` holds the live API address, so point it at your local server while developing and do not commit that change. Do not copy production databases, API tokens, `.vercel` configuration, tunnel addresses or private media. Never commit secrets, including in screenshots or logs. Report suspected security issues privately to the maintainer.
 
 Keep useful comments and third-party license/attribution notices. Review and test any code you introduce, including code written with automated tools. Do not claim testing that was not performed.

@@ -18,7 +18,7 @@
     if(info)info.textContent=mode.value==='fast'?'Real-ESRGAN General x4v3 · faster frame restoration.':videoVsr?(source?(useVideoVsr()?'RealBasicVSR · temporal video restoration.':'Real-ESRGAN x4plus · this source is outside the RealBasicVSR input range.'):'RealBasicVSR for supported low-resolution landscape footage; x4plus for other inputs. Choose a source to identify the engine.'):trt?'Real-ESRGAN x4plus · FP16 restoration.':adaptive?'Real-ESRGAN · adaptive x2 or x4 restoration.':'The server has not reported a recognized model revision. The backend selects the engine.';
     for(const b of modelButtons){b.disabled=mode.disabled;b.setAttribute('aria-pressed',String(b.dataset.vgeMode===mode.value));}
     for(const b of targetButtons){const o=[...target.options].find(o=>o.value===b.dataset.vgeTarget);b.disabled=target.disabled||!!o?.disabled;b.setAttribute('aria-pressed',String(b.dataset.vgeTarget===target.value));b.title=o?.disabled?'Unavailable for this source or membership.':'';}
-    el('vg-enhance-filename').textContent=file.files[0]?.name||'Select a video to get started';
+    el('vg-enhance-filename').textContent=file.files[0]?.name||'Drop in a clip';
   }
   for(const b of modelButtons)b.onclick=()=>{if(!b.disabled){mode.value=b.dataset.vgeMode;options();}};
   for(const b of targetButtons)b.onclick=()=>{if(!b.disabled){target.value=b.dataset.vgeTarget;targetInfo();controls();}};

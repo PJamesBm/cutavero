@@ -4,7 +4,7 @@
   const root = document.documentElement;
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch (_) {}
-  root.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+  root.dataset.theme = saved === 'light' ? 'light' : 'dark'; // Cutavero opens at night unless you choose day
   function applyMotion() {
     root.dataset.cvMotion = 'full'; // cv-full-motion-v1
     window.dispatchEvent(new Event('cv-motion-change'));
@@ -50,3 +50,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true}); else init();
 })();
+/* If the opening never finishes loading, show the page anyway. */
+setTimeout(function(){var e=document.querySelector('.lx-stage.is-loading');if(e)e.classList.remove('is-loading');},9000);
