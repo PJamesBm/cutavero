@@ -384,7 +384,7 @@ async function loadPlans() {
       const features=makeNode('ul','plan-features');
       for(const label of [`${plan.size.toLocaleString('en-US')} MiB per media download (AI has separate limits)`,`Up to ${plan.height}p download video height`,`${plan.jobs} total processing jobs per UTC day`,'Audio extraction and trimming',key==='free'?'One-time 4K launch trial when available':'AI restoration when enabled']) features.append(makeNode('li','',label));
       card.append(features);
-      const summary=makeNode('div','v113-plan-summary');
+      const summary=makeNode('div','plan-summary');
       summary.append(makeNode('span','',key==='free'?'AI launch gift': 'AI restoration allowance'),makeNode('strong','',key==='free'?'One job when eligible':`${plan.aiDaily} / day · ${plan.target===2160?'4K':plan.target+'p'} output`));card.append(summary);
       if(key!=='free') {
         card.append(makeNode('p','membership-note','Indicative price · confirm with administrator.'));
