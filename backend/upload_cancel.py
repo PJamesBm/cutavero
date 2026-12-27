@@ -1,4 +1,5 @@
-"""Bounded per-account cancellation markers for uploads before job IDs exist."""
+"""Lets a user cancel an upload before it has a job ID."""
+
 import re
 import threading
 import time
@@ -21,22 +22,24 @@ def _prune(now):
 
 def register(owner, key):
     with _lock:
-        now = time.monotonic(); _prune(now)
+        now = time.monotonic()
+        _prune(now)
         pair = (owner, key)
         if pair in _entries or len(_entries) >= _CAP:
             return False
-        _entries[pair] = dict(cancelled=False, job_id=None, expires=now+_TTL)
+        _entries[pair] = dict(cancelled=False, job_id=None, expires=now + _TTL)
         return True
 
 
 def mark(owner, key):
     with _lock:
-        now = time.monotonic(); _prune(now)
+        now = time.monotonic()
+        _prune(now)
         pair = (owner, key)
         if pair not in _entries:
             if len(_entries) >= _CAP:
                 raise RuntimeError('Cancellation registry busy.')
-            _entries[pair] = dict(cancelled=True, job_id=None, expires=now+_TTL)
+            _entries[pair] = dict(cancelled=True, job_id=None, expires=now + _TTL)
         entry = _entries[pair]
         entry['cancelled'] = True
         return entry['job_id']
@@ -46,14 +49,14 @@ def cancelled(owner, key):
     if key is None:
         return False
     with _lock:
-        return bool(_entries.get((owner,key), {}).get('cancelled'))
+        return bool(_entries.get((owner, key), {}).get('cancelled'))
 
 
 def attach(owner, key, job_id):
     if key is None:
         return True
     with _lock:
-        entry = _entries.get((owner,key))
+        entry = _entries.get((owner, key))
         if not entry or entry['cancelled']:
             return False
         entry['job_id'] = job_id

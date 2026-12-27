@@ -1,20 +1,27 @@
 """Run in the guarded container as appuser; no application credentials needed."""
+
 import socket
 import sys
 import urllib.request
 from pathlib import Path
 
 failures = []
+
+
 def check(label, condition):
     print(f"[{'PASS' if condition else 'FAIL'}] {label}")
     if not condition:
         failures.append(label)
 
+
 # Check the actual app process, not docker exec's separate process.
 status = dict(line.split(':', 1) for line in Path('/proc/1/status').read_text().splitlines() if ':' in line)
 check('App PID 1 is non-root', status['Uid'].split()[0] != '0')
-check('App has no effective or bounding capabilities', int(status['CapEff'],16)==0 and int(status['CapBnd'],16)==0)
-check('App cannot gain privileges', status['NoNewPrivs'].strip()=='1')
+check(
+    'App has no effective or bounding capabilities',
+    int(status['CapEff'], 16) == 0 and int(status['CapBnd'], 16) == 0,
+)
+check('App cannot gain privileges', status['NoNewPrivs'].strip() == '1')
 
 # A real listening socket makes a failed loopback connection meaningful.
 with socket.socket() as listener:

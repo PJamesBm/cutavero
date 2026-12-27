@@ -1,4 +1,4 @@
-"""Trusted model selection; pure Python so it can be tested without CUDA."""
+"""Picks the restoration model. No torch import, so it can be tested without a GPU."""
 
 # filename, native scale, tile size in source pixels
 MODELS = {
@@ -9,12 +9,13 @@ MODELS = {
 MODES = ('fast', 'quality')
 MODEL_REVISION = 'realbasicvsr-480-local-v2'
 
+
 def supports_realbasicvsr(w, h):
     return 144 <= h <= 480 and h <= w <= (512 if h <= 240 else 640 if h <= 360 else 854)
 
 
 def choose_model(mode, w, h, ow, oh):
-    """Use the native 4x model for every quality job in this local experiment."""
+    """RealBasicVSR for small landscape sources, x4plus for everything else."""
     if mode not in MODES:
         raise ValueError('Choose a supported AI mode.')
     if min(w, h, ow, oh) <= 0:

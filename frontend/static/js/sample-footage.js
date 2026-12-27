@@ -1,4 +1,4 @@
-/* Cutavero worlds: six procedural clips, drawn live. Used as sample footage. No network, no account access. */
+// Procedural sample clips (WebGL).
 (() => {
   'use strict';
   const GLSL = `
@@ -38,13 +38,64 @@ vec3 world(float k,vec2 u,float A,float t,float T){vec3 c=k<.5?wRing(u,A,t,T):k<
 `;
   const NAMES = ['Ring rise', 'Two suns', 'Aurora canyon', 'Star nursery', 'Storm giant', 'Eclipse'];
   function create(canvas, opts = {}) {
-    const gl = canvas.getContext('webgl', {antialias: false, alpha: false, preserveDrawingBuffer: !!opts.keep}); if (!gl) return null;
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; };
+    const gl = canvas.getContext('webgl', {
+      antialias: false,
+      alpha: false,
+      preserveDrawingBuffer: !!opts.keep,
+    });
+    if (!gl) return null;
+    const sh = (t, s) => {
+      const o = gl.createShader(t);
+      gl.shaderSource(o, s);
+      gl.compileShader(o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o));
+      return o;
+    };
     const p = gl.createProgram();
-    try { gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision highp float;uniform vec2 R;uniform float K,t,T;' + GLSL + 'void main(){vec2 u=gl_FragCoord.xy/R;vec3 c=world(K,u,R.x/R.y,t,T);c+=(h2(gl_FragCoord.xy+fract(T))-.5)*.014;gl_FragColor=vec4(c,1.);}')); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); } catch (e) { console.warn('Cutavero worlds unavailable:', e.message); return null; }
-    gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; for (const n of ['R', 'K', 't', 'T']) U[n] = gl.getUniformLocation(p, n);
-    return {canvas, gl, draw(k, t, T = t * 24, w = canvas.width, h = canvas.height) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h); gl.uniform2f(U.R, w, h); gl.uniform1f(U.K, k); gl.uniform1f(U.t, t); gl.uniform1f(U.T, T); gl.drawArrays(gl.TRIANGLES, 0, 3); }, free() { gl.getExtension('WEBGL_lose_context')?.loseContext(); }};
+    try {
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+      gl.attachShader(
+        p,
+        sh(
+          gl.FRAGMENT_SHADER,
+          'precision highp float;uniform vec2 R;uniform float K,t,T;' +
+            GLSL +
+            'void main(){vec2 u=gl_FragCoord.xy/R;vec3 c=world(K,u,R.x/R.y,t,T);c+=(h2(gl_FragCoord.xy+fract(T))-.5)*.014;gl_FragColor=vec4(c,1.);}',
+        ),
+      );
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    } catch (e) {
+      console.warn('Cutavero worlds unavailable:', e.message);
+      return null;
+    }
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const l = gl.getAttribLocation(p, 'a');
+    gl.enableVertexAttribArray(l);
+    gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    const U = {};
+    for (const n of ['R', 'K', 't', 'T']) U[n] = gl.getUniformLocation(p, n);
+    return {
+      canvas,
+      gl,
+      draw(k, t, T = t * 24, w = canvas.width, h = canvas.height) {
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(U.R, w, h);
+        gl.uniform1f(U.K, k);
+        gl.uniform1f(U.t, t);
+        gl.uniform1f(U.T, T);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      free() {
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      },
+    };
   }
-  window.CutaveroWorlds = {GLSL, NAMES, create, count: 6, length: 24};
+  window.CutaveroWorlds = { GLSL, NAMES, create, count: 6, length: 24 };
 })();

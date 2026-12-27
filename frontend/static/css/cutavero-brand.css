@@ -1,12 +1,57 @@
 /* Cutavero visual identity; no changes to application state. */
-.logo .cv-mark{display:block;width:1.55em;height:1.55em;flex:none}
-.logo .cv-wordmark{white-space:nowrap;letter-spacing:-.055em;line-height:1}
-.cv-dot{color:var(--accent)}
-.vg-short-info .logo{display:inline-flex;align-items:center;gap:.42em}
-#public-landing .vg-intro h1{max-width:14ch}
-#public-landing .cv-roadmap{padding-top:0}
-#public-landing .cv-roadmap .vg-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-#public-landing .cv-roadmap .cv-roadmap-status{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:1rem}
-#public-landing .cv-roadmap .vg-section-heading>p{color:var(--muted);font-size:clamp(1rem,1.3vw,1.25rem)}
-@media(max-width:900px){#public-landing .cv-roadmap .vg-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#public-landing .cv-roadmap .vg-feature-grid{grid-template-columns:1fr}.nav .logo{gap:.26em}.logo .cv-mark{width:1.35em;height:1.35em}}
+.logo .cv-mark {
+  display: block;
+  width: 1.55em;
+  height: 1.55em;
+  flex: none;
+}
+.logo .cv-wordmark {
+  white-space: nowrap;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.cv-dot {
+  color: var(--accent);
+}
+.vg-short-info .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+}
+#public-landing .vg-intro h1 {
+  max-width: 14ch;
+}
+#public-landing .cv-roadmap {
+  padding-top: 0;
+}
+#public-landing .cv-roadmap .vg-feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#public-landing .cv-roadmap .cv-roadmap-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+#public-landing .cv-roadmap .vg-section-heading > p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+}
+@media (max-width: 900px) {
+  #public-landing .cv-roadmap .vg-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #public-landing .cv-roadmap .vg-feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav .logo {
+    gap: 0.26em;
+  }
+  .logo .cv-mark {
+    width: 1.35em;
+    height: 1.35em;
+  }
+}
