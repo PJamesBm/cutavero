@@ -12,55 +12,12 @@
   <title>Create an account — Cutavero</title>
   <meta name="description" content="Create beyond the frame. Download, trim, extract audio and enhance authorized video in one workspace. AI enhancement up to 4K within eligible plan limits.">
 
-
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
-
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;700&display=swap"
-        rel="stylesheet">
-
-  <link rel="stylesheet" href="/static/css/style.css?v=stability12">
-  <link rel="stylesheet" href="/static/css/trimmer.css">
-  <link rel="stylesheet" href="/static/css/accounts.css">
-  <link rel="stylesheet" href="/static/css/membership.css">
-  <link rel="stylesheet" href="/static/css/profile.css">
-  <link rel="stylesheet" href="/static/css/plans.css?v=1.1-release-final7">
-  <link rel="stylesheet" href="/static/css/security.css">
-  <link rel="stylesheet" href="/static/css/settings.css">
-
-  <link rel="stylesheet" href="/static/css/insights.css">
-  <link rel="stylesheet" href="/static/css/dashboard.css">
-  <link rel="stylesheet" href="/static/css/workspace.css?v=stability12">
-  <link rel="stylesheet" href="/static/css/mobile.css?v=491">
-  <link rel="stylesheet" href="/static/css/release.css?v=1.1-beta.1">
-  <link rel="stylesheet" href="/static/css/enhance-release.css?v=1.1-ui-fix3">
-  <link rel="stylesheet" href="/static/css/ai-gift.css?v=1.1-release-gift6">
-  <link rel="stylesheet" href="/static/css/theme-refine.css?v=full-motion-1"><script src="/static/js/theme-refine.js?v=full-motion-1"></script>
-
-  <link rel="stylesheet" href="/static/css/final8.css?v=1.1-final8">
-  <link rel="stylesheet" href="/static/css/final9.css?v=1.1-release-final9">
-  <link rel="stylesheet" href="/static/css/final10.css?v=1.1-release-final10">
-  <link rel="stylesheet" href="/static/css/final11-motion.css?v=stability12">
-<link rel="icon" type="image/svg+xml" href="/static/img/cutavero.svg">
-<link rel="stylesheet" href="/static/css/cutavero-brand.css?v=1">
-<link rel="stylesheet" href="/static/css/cutavero-loading3.css?v=stability12">
-<link rel="stylesheet" href="/static/css/cutavero-jobs4.css?v=stability12">
-<link rel="stylesheet" href="/static/css/cutavero-polish6.css?v=stability12">
-<link rel="stylesheet" href="/static/css/cutavero-firebase7.css">
-<link rel="stylesheet" href="/static/css/cutavero-auth-polish8.css?v=stability12">
-<link rel="stylesheet" href="/static/css/cutavero-auth-pages9.css?v=stability12">
-<link rel="stylesheet" href="/static/css/cutavero-auth-fix10.css?v=stability12">
-<link rel="stylesheet" href="/static/css/cutavero-signup-contrast11.css">
-<link rel="stylesheet" href="/static/css/cutavero-stability12.css?v=12">
-<link rel="stylesheet" href="/static/css/ai-membership-v113.css">
-  <link rel="stylesheet" href="/static/css/workspace-studio.css?v=full-motion-1">
-  <link rel="stylesheet" href="/static/css/workspace-v2.css?v=interaction-polish-1">
-<link rel="stylesheet" href="/static/css/brand-story.css?v=1">
-    </head>
+  <link rel="preload" href="/static/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/static/js/theme-refine.js?v=orbit-1"></script>
+  <link rel="icon" type="image/svg+xml" href="/static/img/cutavero.svg">
+  <link rel="stylesheet" href="/static/css/cutavero.css?v=orbit-1">
+  <link rel="stylesheet" href="/static/css/studio.css?v=orbit-1">
+</head>
 
 <body data-cv-page="signup">
 
@@ -80,6 +37,7 @@
 
     </div>
 
+    <button type="button" class="cb-find" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.500L20 20"/></svg><span>Search or jump to</span><kbd>Ctrl K</kbd></button>
     <div class="vg-header-actions">
       <button id="open-notifications" class="vg-header-icon" type="button" aria-label="Notifications" title="Notifications" aria-controls="notifications-panel" aria-expanded="false" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notification-count" aria-hidden="true" hidden></span>
@@ -117,14 +75,18 @@
   <section id="cv-session-restore" role="status" aria-live="polite" hidden><div class="cv-session-content"><img src="/static/img/cutavero.svg" alt=""><h2>Opening Cutavero</h2><p id="cv-session-message">Checking your session…</p><div id="cv-session-actions" class="cv-session-actions" hidden><button type="button" class="account-button" id="cv-session-retry">Retry</button><button type="button" class="account-button" id="cv-session-exit">Sign out</button></div></div></section>
   <main id="vg-shell">
     <aside id="vg-sidebar" class="vg-sidebar" hidden>
-      <nav aria-label="Workspace navigation">
-        <div class="vg-sidebar-heading"><p class="vg-sidebar-label">WORKSPACE</p><button id="vg-sidebar-toggle" class="vg-sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="vg-sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-12-4 4 4 4"/></svg></button></div>
-        <button id="vg-side-home" aria-label="Media workspace" title="Media workspace" type="button" class="vg-side-item" aria-controls="app-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Media workspace</span></button>
-        <button id="vg-side-ai" aria-label="AI clip editor — coming soon" title="AI clip editor — coming soon" type="button" class="vg-side-item" aria-controls="vg-ai-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3zM20 2v4m-2-2h4"/></svg><span>AI clip editor<small>Coming soon</small></span></button>
-        <button id="cv2-side-video" aria-label="Video editor — coming soon" title="Video editor — coming soon" type="button" class="vg-side-item" aria-controls="vg-ai-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10M15 10v10M7 4v6M17 4v6"/></svg><span>Video editor<small>Coming soon</small></span></button>
-        <p class="vg-sidebar-label cv-jobs-label">ACTIVITY</p>
-        <button id="vg-side-jobs" type="button" class="vg-side-item" aria-label="Jobs" title="Jobs" aria-controls="cv-jobs-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span>Jobs <small id="cv-jobs-count" hidden></small></span></button>
+      <nav aria-label="Workspace">
+        <button id="vg-side-home" type="button" class="vg-side-item" aria-controls="app-content"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+        <p>Make</p>
+        <button id="cs-download" type="button" class="vg-side-item" aria-controls="app-content"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.500M5 20h14"/></svg><span>Download</span></button>
+        <button id="cs-restore" type="button" class="vg-side-item" aria-controls="app-content"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.7 5.300L19 11l-5.3 1.700L12 18l-1.7-5.300L5 11l5.3-1.700zM19 4v3M17.5 5.500h3M5.5 17v3M4 18.500h3"/></svg><span>Restore</span></button>
+        <button id="cv2-side-video" type="button" class="vg-side-item" aria-controls="vg-ai-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M9 10v9M15 10v9"/></svg><span>Studio</span></button>
+        <button id="vg-side-ai" type="button" class="vg-side-item" aria-controls="vg-ai-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 7v10M20 7v10"/></svg><span>Clips</span><small>Concept</small></button>
+        <p>Keep track</p>
+        <button id="vg-side-jobs" type="button" class="vg-side-item" aria-label="Activity" aria-controls="cv-jobs-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2.5-6 3.5 12 2.5-6H20"/></svg><span>Activity</span><small id="cv-jobs-count" hidden></small></button>
+        <button id="cs-account" type="button" class="vg-side-item" aria-controls="profile-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Account</span></button>
       </nav>
+      <div class="cs-foot"><span id="cs-server"><i></i><b>Connecting</b></span><button id="vg-sidebar-toggle" type="button" hidden></button></div>
     </aside>
     <div class="vg-shell-content">
     <div id="vg-workspace-nav" class="vg-workspace-nav" hidden>
@@ -132,29 +94,7 @@
       <span id="vg-current-page" class="vg-current-page"></span>
     </div>
 
-    <div id="public-landing" class="vg-landing">
-      <div class="vg-landing-top">
-        <div class="vg-intro">
-          <div class="vg-kicker">CUTAVERO / V1.1.3</div>
-          <h1>Create beyond<br><em>the frame.</em></h1>
-          <p class="vg-lead">Your all-in-one video workspace. Download, trim, extract audio and enhance your videos with AI — with more creative tools on the horizon.</p>
-          <div class="vg-cta"><a id="landing-signup" class="primary" href="/signup.html">Create free account</a><a id="landing-login" class="account-button" href="/signin.html">Sign in</a></div>
-          <p class="vg-small">Free registration · Administrator approval required</p>
-          <div class="vg-landing-facts" aria-label="Cutavero highlights">
-            <div><strong>4K</strong><span>AI enhancement*</span></div>
-            <div><strong>9</strong><span>Featured platforms</span></div>
-            <div><strong>140 FPS</strong><span>Interpolation planned</span></div>
-          </div>
-          <p class="vg-small vg-landing-note">*Eligible memberships or an available launch trial. Limits apply.</p>
-        </div>
-<section class="cv-hero-demo" aria-label="Illustrative Cutavero workspace preview">
-<div class="cv-demo-top"><div><span class="cv-demo-kicker">A LOOK INSIDE</span><h2>Your creative workspace.</h2></div><span class="cv-demo-tag">PREVIEW</span></div>
-<div class="cv-demo-media"><svg viewBox="0 0 480 210" role="img" aria-label="Illustrative landscape video preview" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cvsky" x2=".8" y2="1"><stop stop-color="#20284e"/><stop offset="1" stop-color="#7383d0"/></linearGradient></defs><rect width="480" height="210" fill="url(#cvsky)"/><circle cx="360" cy="55" r="28" fill="#d5dbff" opacity=".8"/><path d="M0 162 104 65 178 139 265 38 410 171 480 98V210H0Z" fill="#414f85"/><path d="M0 186 99 116 174 173 296 91 480 191V210H0Z" fill="#222d55"/><path d="M0 201 126 163 236 202 352 151 480 187V210H0Z" fill="#131b37"/></svg><span class="cv-demo-quality">4K · AI Enhance</span><span class="cv-demo-play" aria-hidden="true">▶</span></div>
-<div class="cv-demo-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div><div class="cv-demo-caption"><span>Visual trim</span><span>00:04 — 00:12</span></div>
-<div class="cv-demo-tools"><div><b>Download</b><small>Media & audio</small></div><div><b>Enhance</b><small>AI up to 4K*</small></div><div><b>Motion</b><small>Coming soon</small></div></div>
-<p class="cv-demo-note">Illustrative preview · *Eligible plans or trial</p></section>
-        <a class="vg-discover" href="#vg-benefits">Explore Cutavero <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
-      </div>
+    <div id="public-landing" class="vg-landing"><canvas class="lx-sky" aria-hidden="true"></canvas>
     <section id="login-panel" class="panel login-panel" aria-labelledby="account-title">
       <a class="cv-auth-back" href="/">← Back to Cutavero</a><div class="account-eyebrow" id="cv-auth-eyebrow">YOUR ACCOUNT</div>
       <h2 id="account-title">Welcome back</h2>
@@ -202,28 +142,19 @@
 
       </div>
     </section>
-      <section id="vg-benefits" class="vg-benefits" aria-labelledby="vg-benefits-title">
-        <div class="vg-section-heading"><div class="vg-kicker">BUILT FOR YOUR WORKFLOW</div><h2 id="vg-benefits-title">One workspace. More possibilities.</h2></div>
-        <div class="vg-feature-grid">
-          <article><h3>Video downloads</h3><p>Save supported, authorized media at available source qualities.</p></article>
-          <article><h3>Visual trimming</h3><p>Preview clips and select the exact range you want to keep.</p></article>
-          <article><h3>Audio extraction</h3><p>Export audio in MP3 or M4A when supported.</p></article>
-          <article><h3>AI enhancement</h3><p>Adaptive video restoration: RealBasicVSR for supported low-resolution landscape footage, with Real-ESRGAN for other sources. Restore or upscale within your access limits, up to 4K output.</p></article>
-        </div>
-      </section>
-      <section class="vg-benefits cv-roadmap" aria-labelledby="cv-roadmap-title"><div class="vg-section-heading"><div class="vg-kicker">WHAT'S NEXT</div><h2 id="cv-roadmap-title">More ways to create.</h2><p>Our next chapter is focused on creative video tools.</p></div><div class="vg-feature-grid"><article><span class="cv-roadmap-status">PLANNED</span><h3>Cutavero Clips</h3><p>AI clip editing, highlight detection and reframing.</p></article><article><span class="cv-roadmap-status">IN DEVELOPMENT</span><h3>Cutavero Motion</h3><p>AI frame interpolation. Planned support up to 140 FPS, subject to testing.</p></article><article><span class="cv-roadmap-status">EXPLORING</span><h3>Cutavero Studio</h3><p>A future full video editor. Features and release timing are not confirmed.</p></article></div></section>
-      <section class="vg-plan-preview"><div><div class="vg-kicker">MEMBERSHIPS</div><h2>Start free. Grow at your pace.</h2><p>Start with free media tools. Plus and Pro offer AI restoration when enabled, with plan-specific output limits. High-quality mode adapts to the source; processing times vary. Request membership privately; access is manually approved, with no online checkout.</p></div><div class="vg-mini-plans"><div><strong>Free</strong><span>500 MiB · 5 jobs/day</span></div><div><strong>Plus</strong><span>1 AI job/day · up to 1080p output</span></div><div><strong>Pro</strong><span>3 AI jobs/day · up to 4K output</span></div></div></section>
-      <p class="vg-legal">Use Cutavero only with content you own or have permission to process. Availability depends on the source, server capacity and membership.</p>
+    <a id="landing-signup" href="/signup.html" hidden></a><a id="landing-login" href="/signin.html" hidden></a>
+
     </div>
     <section id="settings-panel" class="profile-view" hidden aria-labelledby="settings-title">
-      <div class="admin-heading"><div><div class="account-eyebrow">YOUR ACCOUNT</div><h2 id="settings-title">Account settings</h2><p class="account-intro">Manage your profile, password and sign-in sessions.</p></div></div>
+      <div class="admin-heading"><div><div class="account-eyebrow">YOUR ACCOUNT</div><h2 id="settings-title">Settings</h2><p class="account-intro">Your details, your password and where to get help.</p></div></div>
+      <nav class="cs-tabs" aria-label="Settings sections"><button type="button" data-set="profile" aria-pressed="true">Profile</button><button type="button" data-set="security" aria-pressed="false">Security</button><button type="button" data-set="support" aria-pressed="false">Support</button></nav>
       <div class="settings-grid">
-        <div class="panel settings-card"><h3>Appearance</h3><p class="account-help">Choose full animation or follow your device’s accessibility setting.</p><label class="cv-motion-control">Animations <select data-cv-motion-select aria-label="Animation preference"><option value="system">System default</option><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select></label></div><div class="panel settings-card"><h3>Personal information</h3><p class="account-help">Your email address is managed separately.</p><form id="settings-name-form" class="settings-form"><label class="account-field">Display name<input id="settings-name" required minlength="2" maxlength="60" autocomplete="name"></label><label class="account-field">Email address<input id="settings-email" readonly type="email"></label><button class="account-button admin-save" type="submit">Save changes</button><p id="settings-name-message" class="account-message" role="status" hidden></p></form></div>
-        <div class="panel settings-card"><h3>Change password</h3><p class="account-help">Changing your password signs out all sessions, including this one.</p><form id="settings-password-form" class="settings-form"><label class="account-field">Current password<input id="settings-current" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label><label class="account-field">New password<input id="settings-new" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label class="account-field">Confirm new password<input id="settings-confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button class="account-button admin-save" type="submit">Change password</button><p id="settings-password-message" class="account-message" role="status" hidden></p></form></div>
-        <div class="panel settings-card"><div class="admin-list-heading"><h3>Other sessions</h3><button id="settings-session-refresh" class="account-button" type="button">Refresh</button></div><p id="settings-session-count" class="account-help">Checking sessions…</p><form id="settings-revoke-form" class="settings-form"><label class="account-field">Confirm your current password<input id="settings-revoke-password" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label><button class="account-button" type="submit">Sign out other sessions</button><p id="settings-revoke-message" class="account-message" role="status" hidden></p></form></div>
-        <div class="panel settings-card"><h3>Email security</h3><p id="settings-email-state" class="account-help"></p><p class="account-help">Email verification and recovery are handled by your sign-in provider.</p><a href="/security.html" class="account-button settings-link">Email verification and recovery</a></div>
+        <div class="panel settings-card"><h3>Appearance</h3><p class="account-help">Choose full animation or follow your device’s accessibility setting.</p><label class="cv-motion-control">Animations <select data-cv-motion-select aria-label="Animation preference"><option value="system">System default</option><option value="full">Full motion</option><option value="reduced">Reduced motion</option></select></label></div><div class="panel settings-card" data-in="profile"><h3>Personal information</h3><p class="account-help">Your email address is managed separately.</p><form id="settings-name-form" class="settings-form"><label class="account-field">Display name<input id="settings-name" required minlength="2" maxlength="60" autocomplete="name"></label><label class="account-field">Email address<input id="settings-email" readonly type="email"></label><button class="account-button admin-save" type="submit">Save changes</button><p id="settings-name-message" class="account-message" role="status" hidden></p></form></div>
+        <div class="panel settings-card" data-in="security"><h3>Change password</h3><p class="account-help">Changing your password signs out all sessions, including this one.</p><form id="settings-password-form" class="settings-form"><label class="account-field">Current password<input id="settings-current" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label><label class="account-field">New password<input id="settings-new" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label class="account-field">Confirm new password<input id="settings-confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button class="account-button admin-save" type="submit">Change password</button><p id="settings-password-message" class="account-message" role="status" hidden></p></form></div>
+        <div class="panel settings-card" data-in="security"><div class="admin-list-heading"><h3>Other sessions</h3><button id="settings-session-refresh" class="account-button" type="button">Refresh</button></div><p id="settings-session-count" class="account-help">Checking sessions…</p><form id="settings-revoke-form" class="settings-form"><label class="account-field">Confirm your current password<input id="settings-revoke-password" type="password" required minlength="12" maxlength="128" autocomplete="current-password"></label><button class="account-button" type="submit">Sign out other sessions</button><p id="settings-revoke-message" class="account-message" role="status" hidden></p></form></div>
+        <div class="panel settings-card" data-in="security"><h3>Email security</h3><p id="settings-email-state" class="account-help"></p><p class="account-help">Email verification and recovery are handled by your sign-in provider.</p><a href="/security.html" class="account-button settings-link">Email verification and recovery</a></div>
       </div>
-      <section id="user-support" class="panel settings-card" aria-labelledby="user-support-title">
+      <section id="user-support" data-in="support" class="panel settings-card" aria-labelledby="user-support-title">
         <div class="admin-list-heading"><h3 id="user-support-title">Support &amp; feedback</h3><button id="user-support-refresh" class="account-button" type="button">Refresh</button></div>
         <p class="account-help">Ask for help, report a bug or share an idea. Do not include passwords, keys, payment details or private media links.</p>
         <form id="support-create" class="settings-form">
@@ -234,7 +165,7 @@
         </form>
         <p id="user-support-message" class="account-message" role="status" hidden></p><div id="user-support-list"></div><div id="user-support-thread" class="vg-thread" hidden></div>
       </section>
-      <div class="panel settings-card"><div class="admin-list-heading"><h3>Recent processing activity</h3><button id="refresh-activity" class="account-button" type="button">Refresh</button></div><p class="account-help">Your three most recent processing jobs.</p><p id="activity-message" class="account-message" role="status" hidden></p><div id="activity-list"></div><button id="view-full-activity" class="account-button" type="button" style="margin-top:14px">View full recent processing activity</button></div>
+      <div class="panel settings-card" data-in="never"><div class="admin-list-heading"><h3>Recent processing activity</h3><button id="refresh-activity" class="account-button" type="button">Refresh</button></div><p class="account-help">Your three most recent processing jobs.</p><p id="activity-message" class="account-message" role="status" hidden></p><div id="activity-list"></div><button id="view-full-activity" class="account-button" type="button" style="margin-top:14px">View full recent processing activity</button></div>
     </section>
     <section id="notifications-panel" class="profile-view" hidden aria-labelledby="notifications-title">
       <div class="admin-heading"><div><div class="account-eyebrow">UPDATES</div><h2 id="notifications-title">Notifications</h2><p class="account-intro">Account decisions, membership updates and security alerts.</p></div><div class="account-actions"><button id="refresh-notifications" class="account-button" type="button">Refresh</button><button id="read-notifications" class="account-button" type="button" disabled>Mark all as read</button></div></div>
@@ -274,7 +205,7 @@
       </div>
     </section>
     <section id="profile-panel" class="profile-view" aria-labelledby="profile-title" hidden>
-      <div class="admin-heading"><div><div class="account-eyebrow">YOUR ACCOUNT</div><h2 id="profile-title">My profile</h2><p class="account-intro">Your membership and daily processing allowance.</p></div><button id="refresh-usage" class="account-button" type="button">Refresh usage</button></div>
+      <div class="admin-heading"><div><div class="account-eyebrow">YOUR ACCOUNT</div><h2 id="profile-title">Usage</h2><p class="account-intro">Your membership and daily processing allowance.</p></div><button id="refresh-usage" class="account-button" type="button">Refresh usage</button></div>
       <p id="profile-error" class="account-message" role="status" hidden></p>
       <div id="profile-data" hidden>
         <div class="panel profile-card">
@@ -300,7 +231,7 @@
       </div>
     </section>
     <section id="plans-panel" class="profile-view" aria-labelledby="plans-title" hidden>
-      <div class="admin-heading"><div><div class="account-eyebrow">MEMBERSHIPS</div><h2 id="plans-title">Choose your plan</h2><p class="account-intro">Compare media tools, restoration modes and plan-specific AI limits.</p></div><button id="refresh-plans" class="account-button" type="button">Refresh plans</button></div>
+      <div class="admin-heading"><div><div class="account-eyebrow">MEMBERSHIPS</div><h2 id="plans-title">Plans</h2><p class="account-intro">Compare media tools, restoration modes and plan-specific AI limits.</p></div><button id="refresh-plans" class="account-button" type="button">Refresh plans</button></div>
       <p class="plan-notice">Free access requires administrator approval. For Plus or Pro, submit a private form to the administrator. Memberships are activated manually after arrangements are confirmed. No online checkout or automatic charges.</p>
       <p id="plans-message" class="account-message" role="status" hidden></p>
       <p id="plans-term" class="membership-note"></p><div id="plan-cards" class="plan-grid"></div>
@@ -309,146 +240,46 @@
     <section id="vg-ai-panel" class="profile-view" hidden aria-labelledby="vg-ai-title">
       <div class="vg-ai-intro">
         <div class="cv21-editor-nav"><button id="vg-ai-back" class="account-button cv21-icon" type="button" aria-label="Back to media workspace" title="Back to media workspace"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 5-7 7 7 7M5 12h14"/></svg></button></div>
-<div id="cv2-clip-view"><header class="cv2-editor-head"><div><span class="vg-ai-status">CREATIVE TOOLS / ROADMAP</span><h1 id="vg-ai-title">AI clip editor</h1><p class="sub">A planned workflow for finding highlights in long videos, reframing them for social platforms and reviewing short clips.</p></div><span class="cv2-coming">COMING SOON</span></header><div class="cv2-editor-demo" aria-label="Illustrative AI clip editor concept, not a functional editor"><div class="cv2-editor-bar"><strong>AI clip editor / concept</strong><span>Illustrative interface · unavailable</span></div><div class="cv2-edit-grid"><div class="cv2-edit-bin"><span class="cv2-edit-label">Library</span><div class="cv2-edit-item">Source video<small>Long-form footage</small></div><div class="cv2-edit-item">Highlight candidates<small>Planned AI suggestions</small></div></div><div class="cv2-edit-stage"><div class="cv2-edit-frame cv2-vertical"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#28375c"/><circle cx="223" cy="43" r="22" fill="#a9b5ed"/><path d="M0 128L86 52 159 124 232 72 320 136V180H0Z" fill="#50618f"/><path d="M0 151L78 99 142 160 220 106 320 159V180H0Z" fill="#202e50"/><path d="M0 170L96 139 160 170 250 142 320 166V180H0Z" fill="#111b34"/></svg><span class="cv2-frame-caption">Sample vertical clip</span></div></div><div class="cv2-edit-inspector"><span class="cv2-edit-label">Inspector</span><div class="cv2-edit-item">Framing<small>9:16 · vertical</small></div><div class="cv2-edit-item">Highlights<small>Planned detection</small></div><div class="cv2-edit-item">Captions<small>Planned review</small></div></div></div><div class="cv2-edit-timeline"><div class="cv2-ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div><div class="cv2-track"><span>Source</span><div class="cv2-track-body"><i style="flex:1.5">Long-form source</i></div></div><div class="cv2-track"><span>Clips</span><div class="cv2-track-body"><i style="flex:1.5">Highlight A</i><i style="flex:1">Highlight B</i></div></div><div class="cv2-track"><span>Text</span><div class="cv2-track-body"><i style="flex:1.5">Caption segment</i></div></div></div></div><div class="vg-ai-features"><div><strong>Find highlights</strong><span>Planned automatic moment detection</span></div><div><strong>Reframe clips</strong><span>Planned vertical layouts</span></div><div><strong>Review & export</strong><span>Planned caption and review tools</span></div></div></div><div id="cv2-video-view" hidden><header class="cv2-editor-head"><div><span class="vg-ai-status">CREATIVE TOOLS / ROADMAP</span><h1 id="cv2-video-title">Video editor</h1><p class="sub">A planned multi-track workspace for arranging, trimming and refining your own or authorized media.</p></div><span class="cv2-coming">COMING SOON</span></header><div class="cv2-editor-demo" aria-label="Illustrative Video editor concept, not a functional editor"><div class="cv2-editor-bar"><strong>Video editor / concept</strong><span>Illustrative interface · unavailable</span></div><div class="cv2-edit-grid"><div class="cv2-edit-bin"><span class="cv2-edit-label">Library</span><div class="cv2-edit-item">Media bin<small>Imported clips</small></div><div class="cv2-edit-item">Audio<small>Sound and voice</small></div></div><div class="cv2-edit-stage"><div class="cv2-edit-frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#28375c"/><circle cx="223" cy="43" r="22" fill="#a9b5ed"/><path d="M0 128L86 52 159 124 232 72 320 136V180H0Z" fill="#50618f"/><path d="M0 151L78 99 142 160 220 106 320 159V180H0Z" fill="#202e50"/><path d="M0 170L96 139 160 170 250 142 320 166V180H0Z" fill="#111b34"/></svg><span class="cv2-frame-caption">Sample sequence</span></div></div><div class="cv2-edit-inspector"><span class="cv2-edit-label">Inspector</span><div class="cv2-edit-item">Canvas<small>16:9 · landscape</small></div><div class="cv2-edit-item">Layers<small>Video · audio · text</small></div><div class="cv2-edit-item">Export<small>Planned presets</small></div></div></div><div class="cv2-edit-timeline"><div class="cv2-ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div><div class="cv2-track"><span>Video</span><div class="cv2-track-body"><i style="flex:1.5">Clip A</i><i style="flex:1">Clip B</i><i style="flex:1.5">Clip C</i></div></div><div class="cv2-track"><span>Audio</span><div class="cv2-track-body"><i style="flex:1.5">Audio track</i></div></div><div class="cv2-track"><span>Text</span><div class="cv2-track-body"><i style="flex:1.5">Title</i><i style="flex:1">Caption</i></div></div></div></div><div class="vg-ai-features"><div><strong>Arrange media</strong><span>Planned multi-track timeline</span></div><div><strong>Refine your edit</strong><span>Planned trim and caption tools</span></div><div><strong>Export</strong><span>Planned format and quality presets</span></div></div></div>
-        
+<div id="cv2-clip-view"><h1 id="vg-ai-title" class="sr">Clips</h1></div><div id="cv2-video-view" hidden><h1 id="cv2-video-title" class="sr">Studio</h1></div>
       </div>
     </section>
     <!-- Protected Application -->
 
     <section id="cv-jobs-panel" hidden aria-labelledby="cv-jobs-title">
-      <div class="cv-jobs-heading"><div><p class="account-eyebrow">YOUR ACTIVITY</p><h1 id="cv-jobs-title">Jobs</h1><p class="muted">Track your media processing and retained account history.</p></div><div class="cv-job-actions"><button type="button" class="account-button" id="cv-jobs-refresh">Refresh</button><button type="button" class="account-button" id="cv-jobs-clear">Hide finished</button></div></div>
+      <div class="cv-jobs-heading"><div><p class="account-eyebrow">YOUR ACTIVITY</p><h1 id="cv-jobs-title">Activity</h1><p class="muted">Track your media processing and retained account history.</p></div><div class="cv-job-actions"><button type="button" class="account-button" id="cv-jobs-refresh">Refresh</button><button type="button" class="account-button" id="cv-jobs-clear">Hide finished</button></div></div>
       <div class="cv-jobs-stats"><div><span>In progress</span><strong id="cv-jobs-active">0</strong></div><div><span>Completed</span><strong id="cv-jobs-done">0</strong></div><div><span>Other</span><strong id="cv-jobs-other">0</strong></div></div>
       <p class="muted cv-jobs-note">Your latest 100 accepted jobs are saved to your account. Processing can continue after you leave. Completed files are temporary; a server restart interrupts active jobs.</p>
       <div class="cv2-jobs-toolbar"><strong>Recent processing</strong><label for="cv2-job-search">Search jobs <input type="search" id="cv2-job-search" placeholder="Name, type or status" autocomplete="off"></label></div><p id="cv2-job-no-match" class="muted" role="status" hidden>No matching visible jobs.</p><p id="cv-jobs-sync" class="account-message" role="status" hidden></p><div id="cv-jobs-list"></div>
       <div id="cv-jobs-empty" class="panel cv-jobs-empty"><h2>No jobs yet</h2><p class="muted">Start a download, analysis or AI enhancement from your workspace.</p><button class="primary" type="button" id="cv-jobs-start">Go to workspace</button></div>
     </section>
-    <div id="app-content" hidden>
-      <header class="cvws-header">
-        <div><span class="cvws-kicker">MEDIA WORKSPACE / STUDIO</span><h1>Your media workflow.</h1><p>Import, prepare and restore media in one place.</p></div>
-        <div class="cv2-tools"><button class="cv2-control cv21-icon" id="cv2-inspector-toggle" type="button" aria-expanded="true" aria-controls="cv2-inspector" aria-label="Hide inspector" title="Hide inspector"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path class="cv21-collapse" d="m7 9 3 3-3 3"/><path class="cv21-expand" d="m10 9-3 3 3 3"/></svg></button></div>
-      </header>
-      <div class="cvws-layout">
-        <div class="cvws-lane cvws-download">
-          <div class="cvws-lane-label"><span class="cvws-section-no">01</span><strong>Media stage / import &amp; export</strong></div>
-
-
-      <!-- Analyzer -->
-
-      <section class="hero vg-workspace-hero">
-
-        <div class="account-eyebrow">LINK IMPORT</div>
-        <h2>Download &amp; trim</h2>
-
-        <p class="sub">
-          Analyze a source link, select a format, and export the full video, a trim or audio only.
-        </p>
-
-        <form id="analyze-form"
-              class="url-bar"
-              novalidate>
-
-          <label class="sr" for="url-input">
-            Video link
-          </label>
-
-          <input id="url-input"
-                 type="url"
-                 placeholder="Paste a video link here"
-                 autocomplete="off"
-                 required>
-
-          <button id="analyze-btn" type="submit">
-            Analyze
-          </button>
-
-        </form>
-
+    <div id="app-content" hidden data-view="home">
+      <header class="cvws-header"><h1 tabindex="-1">Home</h1></header>
+      <section class="cs-view" data-view="home" aria-labelledby="cs-hello">
+        <div class="cs-band"><h1 id="cs-hello">Welcome back</h1><form class="cs-quick"><label class="sr" for="cs-link">Video link</label><input id="cs-link" type="url" placeholder="Paste a video link" autocomplete="off"><button type="submit">Read link</button></form></div>
+        <div class="cs-start" role="group" aria-label="Start something">
+          <button type="button" data-go="download"><i class="v-frames" aria-hidden="true"><u></u><u></u><u></u><u></u></i><b>Download</b><small>From a link, whole or trimmed, or just the sound</small></button>
+          <button type="button" data-go="restore"><i class="v-cells" aria-hidden="true"></i><b>Restore</b><small>Clean up and enlarge a short clip with AI</small></button>
+          <button type="button" data-go="studio"><i class="v-time" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i><b>Studio</b><small>Cut, colour, add titles and sound</small></button>
+        </div>
+        <div class="cs-cols">
+          <div class="cs-recent"><h2>Recent projects</h2><div class="cs-projects"></div></div>
+          <div class="cs-act"><h2>Latest activity<button type="button" data-go="jobs">See all</button></h2><div class="cs-list"></div></div>
+          <div class="cs-today"><h2>Today</h2><div class="cs-meters"></div></div>
+        </div>
+      </section>
+      <section class="cs-view" data-view="download" aria-labelledby="cs-dl">
+        <canvas class="cs-field" aria-hidden="true"></canvas>
+        <div class="cs-title"><h1 id="cs-dl">Paste a link. Keep the video.</h1></div>
+        <form id="analyze-form" class="url-bar" novalidate><label class="sr" for="url-input">Video link</label><input id="url-input" type="url" placeholder="Paste a video link" autocomplete="off" required><button id="analyze-btn" type="submit">Analyze</button></form>
         <section class="vg-platforms" aria-label="Featured supported platforms">
-  <div class="vg-platform-heading"><span>SUPPORTED PLATFORMS</span></div>
+  
   <div class="vg-platform-window" role="group" aria-label="Supported platforms: YouTube, Twitch, TikTok, Instagram, Reddit, Facebook, X, Dailymotion and Rumble"><div class="vg-platform-track"><div class="vg-platform-group"><span class="vg-platform" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 7 4-7 4z" fill="white"/></svg></span><span class="vg-platform" title="Twitch" aria-label="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9146ff" d="M3 2h20v14l-6 6h-6l-4 3v-3H1V7z" transform="scale(.92)"/><path fill="white" d="M6 4h15v10l-5 5h-5l-3 3v-3H6z"/><path stroke="#9146ff" stroke-width="2" d="M12 7v6m5-6v6"/></svg></span><span class="vg-platform" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12a5 5 0 1 1-5-5" fill="none" stroke="#25f4ee" stroke-width="3.6" transform="translate(-1 0)"/><path d="M14 3c0 4 3 6 7 6M14 3v12a5 5 0 1 1-5-5" fill="none" stroke="#fe2c55" stroke-width="3.6" transform="translate(1 1)"/><path d="M14 3c0 4 3 6 7 6M14 3v12a5 5 0 1 1-5-5" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><span class="vg-platform" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#e4408d" stroke-width="2.5"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#e4408d" stroke-width="2.5"/><circle cx="18" cy="6" r="1.4" fill="#e4408d"/></svg></span><span class="vg-platform" title="Reddit" aria-label="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff4500"/><ellipse cx="12" cy="14" rx="7" ry="4.8" fill="white"/><circle cx="5" cy="11" r="2" fill="white"/><circle cx="19" cy="11" r="2" fill="white"/><path d="m12 10 2-6 4 1" fill="none" stroke="white" stroke-width="1.5"/><circle cx="19" cy="5" r="2" fill="white"/><circle cx="9" cy="13" r="1.3" fill="#ff4500"/><circle cx="15" cy="13" r="1.3" fill="#ff4500"/><path d="M9 16q3 2 6 0" stroke="#ff4500" fill="none"/></svg></span><span class="vg-platform" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0866ff"/><path fill="white" d="M13.7 23V14h3l.5-3.4h-3.5V8.4c0-1 .3-1.6 1.8-1.6h1.9V3.7a24 24 0 0 0-2.8-.2c-2.8 0-4.7 1.7-4.7 4.8v2.3H7V14h2.9v9z"/></svg></span><span class="vg-platform" title="X" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h5.2l5 6.7L19 2h2.6l-7.2 8.3L22 22h-5.2l-5.5-7.4L5 22H2.4l7.7-9L3 2zm4 2 11 16h1.9L7.9 4z"/></svg></span><span class="vg-platform" title="Dailymotion" aria-label="Dailymotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2l5-1v21h-5v-2c-1 1.5-3 2.3-5 2.3C5 22.3 2 18.9 2 14s3.1-8.4 8-8.4c2 0 3.6.8 5 2V2zm-4 8c-2.3 0-4 1.7-4 4s1.7 4 4 4 4-1.7 4-4-1.7-4-4-4z"/></svg></span><span class="vg-platform" title="Rumble" aria-label="Rumble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3c-2-1-4 1-4 3v12c0 3 2 4 4 3l15-8c2-1 2-3 0-4z" fill="#85c742"/><path d="m8 7 9 5-9 5z" fill="white"/></svg></span></div><div class="vg-platform-group vg-platform-copy" aria-hidden="true"><span class="vg-platform" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 7 4-7 4z" fill="white"/></svg></span><span class="vg-platform" title="Twitch" aria-label="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9146ff" d="M3 2h20v14l-6 6h-6l-4 3v-3H1V7z" transform="scale(.92)"/><path fill="white" d="M6 4h15v10l-5 5h-5l-3 3v-3H6z"/><path stroke="#9146ff" stroke-width="2" d="M12 7v6m5-6v6"/></svg></span><span class="vg-platform" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12a5 5 0 1 1-5-5" fill="none" stroke="#25f4ee" stroke-width="3.6" transform="translate(-1 0)"/><path d="M14 3c0 4 3 6 7 6M14 3v12a5 5 0 1 1-5-5" fill="none" stroke="#fe2c55" stroke-width="3.6" transform="translate(1 1)"/><path d="M14 3c0 4 3 6 7 6M14 3v12a5 5 0 1 1-5-5" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><span class="vg-platform" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#e4408d" stroke-width="2.5"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#e4408d" stroke-width="2.5"/><circle cx="18" cy="6" r="1.4" fill="#e4408d"/></svg></span><span class="vg-platform" title="Reddit" aria-label="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff4500"/><ellipse cx="12" cy="14" rx="7" ry="4.8" fill="white"/><circle cx="5" cy="11" r="2" fill="white"/><circle cx="19" cy="11" r="2" fill="white"/><path d="m12 10 2-6 4 1" fill="none" stroke="white" stroke-width="1.5"/><circle cx="19" cy="5" r="2" fill="white"/><circle cx="9" cy="13" r="1.3" fill="#ff4500"/><circle cx="15" cy="13" r="1.3" fill="#ff4500"/><path d="M9 16q3 2 6 0" stroke="#ff4500" fill="none"/></svg></span><span class="vg-platform" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0866ff"/><path fill="white" d="M13.7 23V14h3l.5-3.4h-3.5V8.4c0-1 .3-1.6 1.8-1.6h1.9V3.7a24 24 0 0 0-2.8-.2c-2.8 0-4.7 1.7-4.7 4.8v2.3H7V14h2.9v9z"/></svg></span><span class="vg-platform" title="X" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h5.2l5 6.7L19 2h2.6l-7.2 8.3L22 22h-5.2l-5.5-7.4L5 22H2.4l7.7-9L3 2zm4 2 11 16h1.9L7.9 4z"/></svg></span><span class="vg-platform" title="Dailymotion" aria-label="Dailymotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2l5-1v21h-5v-2c-1 1.5-3 2.3-5 2.3C5 22.3 2 18.9 2 14s3.1-8.4 8-8.4c2 0 3.6.8 5 2V2zm-4 8c-2.3 0-4 1.7-4 4s1.7 4 4 4 4-1.7 4-4-1.7-4-4-4z"/></svg></span><span class="vg-platform" title="Rumble" aria-label="Rumble"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3c-2-1-4 1-4 3v12c0 3 2 4 4 3l15-8c2-1 2-3 0-4z" fill="#85c742"/><path d="m8 7 9 5-9 5z" fill="white"/></svg></span></div></div></div>
 </section>
 
-        <p id="error"
-           class="error"
-           role="alert"
-           hidden></p>
-
-      </section>
-
-      <!-- Loading -->
-
-      <section id="loading" class="panel" hidden>
-
-        
-
-        <span>Reading the link...</span>
-
-      </section>
-
-      <!-- Preview -->
-
-      <section id="preview" class="panel preview" hidden>
-
-        <div class="thumb">
-
-          <img id="thumb" alt="Video thumbnail" hidden>
-
-          <div id="thumb-empty">
-            No preview
-          </div>
-
-        </div>
-
-        <div class="info">
-
-          <h2 id="title"></h2>
-
-          <p class="meta">
-
-            <span id="source"></span>
-            <span id="duration"></span>
-
-          </p>
-
-          <!-- Format -->
-
-          <div class="tabs"
-               role="tablist"
-               id="mode-tabs">
-
-            <button type="button"
-                    role="tab"
-                    data-mode="video"
-                    aria-selected="true">
-
-              Video
-
-            </button>
-
-            <button type="button"
-                    role="tab"
-                    data-mode="audio"
-                    aria-selected="false">
-
-              Audio only
-
-            </button>
-
-          </div>
-
-          <!-- Quality -->
-
-          <fieldset class="options">
-
-            <legend class="sr">Quality</legend>
-
-            <div id="options"></div>
-            <p id="quality-limit-note" class="membership-note" role="status" hidden></p>
-
-          </fieldset>
-
-          <!-- Video Trimmer -->
-
+        <p id="error" class="error" role="alert" hidden></p>
+        <section id="loading" hidden><span>Reading the link…</span></section>
+        <section id="preview" class="preview" hidden>
+          <div class="cs-stage"><div class="cs-spill" aria-hidden="true"></div><div class="thumb"><img id="thumb" alt="Video thumbnail" hidden><div id="thumb-empty">No preview</div></div><h2 id="title"></h2><p class="meta"><span id="source"></span><span id="duration"></span></p>
           <section id="trim-section"
                    class="trim-section"
                    hidden>
@@ -599,15 +430,12 @@
 
           </section>
 
-          <button id="download-btn"
-                  type="button"
-                  class="primary">
-
-            Download
-
-          </button>
-
-          <!-- Download Progress -->
+          </div>
+          <div class="info"><h3 class="sr">Save as</h3>
+            <div class="tabs" role="tablist" id="mode-tabs"><button type="button" role="tab" data-mode="video" aria-selected="true">Video</button><button type="button" role="tab" data-mode="audio" aria-selected="false">Audio only</button></div>
+            <fieldset class="options"><legend>Quality</legend><div id="options"></div><p id="quality-limit-note" class="membership-note" role="status" hidden></p></fieldset>
+            <button id="download-btn" type="button" class="primary">Download</button>
+            <!-- Download Progress -->
 
           <div id="progress" class="progress" hidden>
 
@@ -624,35 +452,12 @@
             </a>
 
           </div>
-
-        </div>
-
+          </div>
+        </section>
       </section>
-
-      
-      <section class="cvws-empty" aria-label="Source preview empty state">
-        <div class="cvws-empty-head"><strong>Source preview</strong><span class="cv2-timecode">--:--:-- / --:--:--</span></div>
-        <div class="cvws-empty-body"><div><span class="cvws-empty-icon" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><strong>No media loaded</strong><p>Analyze a video link to see its available formats, quality and trimming controls.</p></div></div>
-        <div class="cv2-empty-track" aria-label="Timeline awaiting source"><div class="cv2-ruler"><span>START</span><span>—</span><span>END</span></div><div class="cv2-empty-rail">Timeline awaits media</div></div><div class="cvws-empty-foot"><span>Source details</span><span>Format &amp; quality</span><span>Trim &amp; export</span></div>
-      </section>
-        </div>
-        <div id="cv2-splitter" class="cv2-splitter" role="separator" tabindex="0" aria-label="Resize inspector" aria-orientation="vertical" aria-controls="cv2-inspector" aria-valuemin="300" aria-valuemax="580" aria-valuenow="390"></div>
-        <div class="cvws-lane cvws-enhance" id="cv2-inspector">
-          <div class="cvws-lane-label"><span class="cvws-section-no">02</span><strong>Inspector / output &amp; restoration</strong></div><section class="cv2-export" id="cv2-export" hidden aria-label="Media export settings"><span class="cvws-kicker">MEDIA OUTPUT</span><h2>Export settings</h2><div id="cv2-export-options"></div><div id="cv2-export-action"></div></section>
+      <section class="cs-view" data-view="restore" aria-labelledby="vg-enhance-title">
       <!-- Upscaler: temporarily locked while the enhancement engine is improved. -->
       <section id="upscale" class="panel upscale vg-upscale-maintenance" aria-labelledby="upscale-status-title">
-        <div class="vg-upscale-preview" inert aria-hidden="true">
-          <h2>Upscale a video you already have</h2>
-          <p class="muted">Enhance the quality and resolution of your existing clips.</p>
-          <div class="file-drop">Choose a video file</div>
-          <div class="options vg-upscale-preview-targets">
-            <span class="vg-upscale-preview-chip">720p HD</span>
-            <span class="vg-upscale-preview-chip">1080p Full HD</span>
-            <span class="vg-upscale-preview-chip">1440p 2K</span>
-            <span class="vg-upscale-preview-chip">2160p 4K</span>
-          </div>
-          <button type="button" class="primary" disabled>Upscale</button>
-        </div>
         <div class="vg-upscale-overlay">
           <div class="vg-upscale-notice">
             <svg class="vg-upscale-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
@@ -663,28 +468,29 @@
         </div>
       </section>
 
+      
       <section id="vg-ai-enhance" class="panel upscale vg-ai-enhance" hidden aria-labelledby="vg-enhance-title">
         <header class="vge-heading">
-          <div><span id="vg-enhance-access" class="vg-upscale-status">AI ENHANCEMENT</span>
-          <h2 id="vg-enhance-title">Enhance your video</h2>
-          <p class="muted">Restore details and reduce visible artifacts with AI. The model adapts to your source and selected mode.</p></div>
+          <div><span id="vg-enhance-access" class="vg-upscale-status"></span>
+          <h2 id="vg-enhance-title">Restore</h2>
+          <p class="muted">Clean up a short clip with AI, at its own size or larger.</p></div>
           <span class="vge-engine" aria-live="polite">Adaptive AI</span>
         </header>
         <form id="vg-enhance-form">
           <div class="vge-grid">
             <div class="vge-source">
-              <h3>Source video</h3>
-              <div class="vge-upload">
+              <h3 class="sr">Source video</h3>
+              <div class="vge-upload"><canvas class="vge-cells" aria-hidden="true"></canvas><div class="vge-drop">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <strong id="vg-enhance-filename">Select a video to get started</strong>
+                <strong id="vg-enhance-filename">Drop in a clip</strong>
                 <span class="vge-small">MP4, MOV, MKV, WebM, M4V, AVI</span>
-                <label class="vge-file-button" for="vg-enhance-file">Choose video<input id="vg-enhance-file" type="file" accept=".mp4,.mov,.mkv,.webm,.m4v,.avi" required></label>
+                <label class="vge-file-button" for="vg-enhance-file">Choose video<input id="vg-enhance-file" type="file" accept=".mp4,.mov,.mkv,.webm,.m4v,.avi" required></label></div>
               </div>
               <p id="vg-enhance-info" class="muted" aria-live="polite">Choose a video.</p>
-              <div class="vge-allowance"><span class="vge-small">YOUR ALLOWANCE</span><p id="vg-enhance-quota" class="muted" aria-live="polite"></p><button id="vg-trial-plans" class="account-button" type="button" hidden>View membership plans</button><p id="vg-enhance-limits" class="muted"></p></div>
+              <div class="vge-allowance"><span class="vge-small">Your allowance</span><p id="vg-enhance-quota" class="muted" aria-live="polite"></p><button id="vg-trial-plans" class="account-button" type="button" hidden>View membership plans</button><p id="vg-enhance-limits" class="muted"></p></div>
             </div>
             <div class="vge-settings">
-              <h3>Enhancement settings</h3>
+              <h3 class="sr">Settings</h3>
               <div id="vge-mode-label" class="vge-field-label">AI model</div>
               <select id="vg-enhance-mode" hidden aria-hidden="true" tabindex="-1"><option value="fast">Fast AI</option><option value="quality">High-quality AI</option></select>
               <div class="vge-modes" role="group" aria-labelledby="vge-mode-label">
@@ -711,6 +517,7 @@
         </div>
         <p id="vg-enhance-error" class="error" role="alert" hidden></p>
       </section>
+      
       <section id="vg-video-smoothing" class="panel upscale vg-smoothing" aria-labelledby="vg-smoothing-title">
         <svg class="vg-smoothing-lock" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>
         <span class="vg-upscale-status">COMING SOON</span>
@@ -718,9 +525,7 @@
         <p class="muted">Smoother motion with AI-generated frames. Planned support for up to <strong>140 FPS</strong>, subject to testing.</p>
         <span class="vg-smoothing-state">Locked · In development</span>
       </section>
-
-        </div>
-      </div>
+      </section>
     </div>
     </div>
   </main>
@@ -845,9 +650,14 @@
 <script src="/static/js/ai-enhance-v113.js"></script>
 
 <script src="/static/js/ai-gift.js?v=1.1-release-gift6"></script>
-<script src="/static/js/cutavero-polish5.js?v=stability12"></script>
 <script src="/static/js/cutavero-session12.js?v=studio2"></script>
-  <script defer src="/static/js/workspace-v2.js?v=interaction-polish-1"></script>
+  <script defer src="/static/js/cv-worlds.js?v=orbit-1"></script>
+  <script defer src="/static/js/cv-cells.js?v=orbit-1"></script>
+  <script defer src="/static/js/cv-hero.js?v=orbit-1"></script>
+  <script defer src="/static/js/cv-studio.js?v=orbit-1"></script>
+  <script defer src="/static/js/cv-clips.js?v=orbit-1"></script>
+  <script defer src="/static/js/cv-shell.js?v=orbit-1"></script>
+  <script defer src="/static/js/cv-door.js?v=orbit-1"></script>
 </body>
 
 </html>
