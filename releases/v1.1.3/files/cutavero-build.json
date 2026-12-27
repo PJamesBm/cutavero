@@ -1,6 +1,0 @@
-{
-  "build": "v1.1.3-ai-restoration-20261130",
-  "version": "v1.1.3",
-  "ai_script": "/static/js/ai-enhance-v113.js",
-  "membership_script": "/static/js/accounts-v113.js"
-}

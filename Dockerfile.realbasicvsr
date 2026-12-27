@@ -1,0 +1,11 @@
+# Adds RealBasicVSR and the compiled x4plus engine to the TensorRT image.
+# Both cutavero:ai-tensorrt-dev and cutavero:v1.1.2 have to exist locally, and
+# x4plus-fp16-192.ts and realbasicvsr.pth have to be in place (see docs/DEPLOYMENT.md).
+FROM cutavero:v1.1.2 AS original
+FROM cutavero:ai-tensorrt-dev
+COPY --from=original /app/ /app/
+COPY backend/ /app/backend/
+COPY x4plus-fp16-192.ts /opt/vg-ai/x4plus-fp16-192.ts
+
+# The entrypoint sets up the firewall as root, then drops to appuser.
+USER root
