@@ -1,8 +1,6 @@
-
 """Detect supported video platforms from URLs."""
 
 from urllib.parse import urlparse
-
 
 PLATFORMS = {
     "youtube": {

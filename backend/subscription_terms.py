@@ -1,4 +1,5 @@
 """Manual renewal rules. All timestamps are UTC epoch seconds."""
+
 DAY = 86400
 RENEWAL_WINDOW = 7 * DAY
 TERM = 30 * DAY
@@ -17,16 +18,26 @@ def migrate(c):
 
 def renewable(user, now):
     end = user['plan_expires']
-    return (user['role'] == 'user' and user['status'] == 'approved'
-            and user['plan'] in OFFERED and end is not None
-            and 0 < end - now <= RENEWAL_WINDOW)
+    return (
+        user['role'] == 'user'
+        and user['status'] == 'approved'
+        and user['plan'] in OFFERED
+        and end is not None
+        and 0 < end - now <= RENEWAL_WINDOW
+    )
 
 
 def renewal_end(user, req, now):
-    if (req['kind'] != 'renewal' or not renewable(user, now)
-            or req['from_plan'] != user['plan'] or req['target_plan'] != user['plan']
-            or req['from_expires'] != user['plan_expires']):
-        raise ValueError('Membership term changed or expired. Reject this request and ask the user to submit a new one.')
+    if (
+        req['kind'] != 'renewal'
+        or not renewable(user, now)
+        or req['from_plan'] != user['plan']
+        or req['target_plan'] != user['plan']
+        or req['from_expires'] != user['plan_expires']
+    ):
+        raise ValueError(
+            'Membership term changed or expired. Reject this request and ask the user to submit a new one.'
+        )
     return user['plan_expires'] + TERM
 
 
@@ -39,6 +50,11 @@ def remind(c, uid, now):
     if u['reminder_for'] == end:
         return False
     c.execute('UPDATE users SET reminder_for=? WHERE id=?', (end, uid))
-    c.execute('INSERT INTO notifications(uid,message) VALUES(?,?)',
-              (uid, 'Your timed membership expires within 7 days. Open Membership plans to request a manual renewal. No payment is required.'))
+    c.execute(
+        'INSERT INTO notifications(uid,message) VALUES(?,?)',
+        (
+            uid,
+            'Your timed membership expires within 7 days. Open Membership plans to request a manual renewal. No payment is required.',
+        ),
+    )
     return True

@@ -1,6 +1,7 @@
 """Supervise cancellable media jobs in isolated Linux process groups.
 No shell, no client-selected executable. Worker never receives an account token.
 """
+
 import json
 import logging
 import os
@@ -35,7 +36,7 @@ def _read(path):
 def _terminate(proc):
     if proc is None:
         return
-    # Kill the entire session, including yt-dlp's FFmpeg children.
+    # Also stops the FFmpeg processes yt-dlp starts.
     try:
         os.killpg(proc.pid, signal.SIGKILL)
     except ProcessLookupError:
@@ -53,14 +54,24 @@ def run(job_id, kind, payload):
             control = Path(directory)
             if jobs.cancellation_requested(job_id):
                 return
-            (control / 'request.json').write_text(json.dumps(dict(kind=kind, job_id=job_id,
-                max_bytes=jobs.max_bytes(job_id), payload=payload)))
-            jobs.update(job_id, status='processing', progress=1,
-                        message='Analyzing video…' if kind=='analyze' else 'Preparing download…')
-            proc = subprocess.Popen([sys.executable, '-m', 'backend.media_process', str(control)],
-                cwd=str(config.BASE_DIR), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL, start_new_session=True)
-            deadline = time.monotonic() + (120 if kind=='analyze' else 6*3600)
+            (control / 'request.json').write_text(
+                json.dumps(dict(kind=kind, job_id=job_id, max_bytes=jobs.max_bytes(job_id), payload=payload))
+            )
+            jobs.update(
+                job_id,
+                status='processing',
+                progress=1,
+                message='Analyzing video…' if kind == 'analyze' else 'Preparing download…',
+            )
+            proc = subprocess.Popen(
+                [sys.executable, '-m', 'backend.media_process', str(control)],
+                cwd=str(config.BASE_DIR),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            deadline = time.monotonic() + (120 if kind == 'analyze' else 6 * 3600)
             while proc.poll() is None:
                 if jobs.cancellation_requested(job_id):
                     return
@@ -68,9 +79,9 @@ def run(job_id, kind, payload):
                     failure = 'Processing exceeded its safety timeout.'
                     return
                 state = _read(control / 'progress.json')
-                if isinstance(state, dict) and state.get('status') in ('downloading','processing','queued'):
+                if isinstance(state, dict) and state.get('status') in ('downloading', 'processing', 'queued'):
                     jobs.update(job_id, **state)
-                time.sleep(.2)
+                time.sleep(0.2)
             if jobs.cancellation_requested(job_id):
                 return
             state = _read(control / 'progress.json')
@@ -87,25 +98,31 @@ def run(job_id, kind, payload):
             if jobs.cancellation_requested(job_id):
                 jobs.update(job_id, status='cancelled', message='Cancelled.', file=None, name=None)
             elif not jobs.update(job_id, status='error', message=failure):
-                # Cancellation can win the race with terminal error publication.
+                # The user may have cancelled while the error was being written.
                 jobs.update(job_id, status='cancelled', message='Cancelled.', file=None, name=None)
 
 
 def worker(control):
-    # Existing download logic runs unchanged in the child, with progress IPC.
-    request = json.loads((control/'request.json').read_text())
-    job_id = request['job_id']; payload = request['payload']; state = {}
+    # Runs in the child process and reports progress back.
+    request = json.loads((control / 'request.json').read_text())
+    job_id = request['job_id']
+    payload = request['payload']
+    state = {}
+
     def update(_job_id, **fields):
         state.update(fields)
-        path = control/'progress.tmp'
+        path = control / 'progress.tmp'
         path.write_text(json.dumps(state))
-        path.replace(control/'progress.json')
+        path.replace(control / 'progress.json')
+
     jobs.update = update
     jobs.max_bytes = lambda _job_id: request['max_bytes']
     from .validators import ValidationError, validate_url, is_direct, host_allowed
+
     try:
         if request['kind'] == 'analyze':
             from .extractor import analyze
+
             raw, parsed = validate_url(payload['url'])
             if is_direct(parsed.path) and not payload['admin']:
                 raise ValidationError('Direct file links are currently admin-only.')
@@ -115,6 +132,7 @@ def worker(control):
             update(job_id, status='done', progress=100, message='Analysis complete.', result=info)
         elif request['kind'] == 'download':
             from .downloader import _run
+
             _run(job_id, payload['url'], payload['mode'], payload['quality'], payload['trim'])
         else:
             raise ValueError('Unknown worker type')

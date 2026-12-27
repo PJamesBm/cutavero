@@ -1,4 +1,5 @@
 """URL validation and SSRF protection."""
+
 import ipaddress
 import posixpath
 import socket
@@ -31,12 +32,14 @@ def validate_url(raw):
     if port not in (None, 80, 443):
         raise ValidationError("Only standard web ports are allowed.")
     try:
-        infos = socket.getaddrinfo(p.hostname, port or (443 if p.scheme == "https" else 80), proto=socket.IPPROTO_TCP)
+        infos = socket.getaddrinfo(
+            p.hostname, port or (443 if p.scheme == "https" else 80), proto=socket.IPPROTO_TCP
+        )
     except (OSError, UnicodeError):
         raise ValidationError("That address could not be found.")
     for info in infos:
         ip = ipaddress.ip_address(info[4][0])
-        if not ip.is_global:   # blocks localhost, LAN, link-local, cloud metadata
+        if not ip.is_global:  # blocks localhost, LAN, link-local, cloud metadata
             raise ValidationError("That address is not allowed.")
     return raw, p
 
@@ -55,8 +58,14 @@ def safe_open(url, method="GET", stream=False, max_redirects=5):
     for _ in range(max_redirects + 1):
         validate_url(url)
         try:
-            r = requests.request(method, url, stream=stream, allow_redirects=False,
-                                 timeout=(5, 20), headers={"User-Agent": "Cutavero/1.0"})
+            r = requests.request(
+                method,
+                url,
+                stream=stream,
+                allow_redirects=False,
+                timeout=(5, 20),
+                headers={"User-Agent": "Cutavero/1.0"},
+            )
         except requests.RequestException:
             raise ValidationError("Could not reach that server.")
         if r.status_code in (301, 302, 303, 307, 308):

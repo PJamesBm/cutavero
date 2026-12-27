@@ -1,36 +1,48 @@
-# Deployment notes
+# Setup and deployment
 
-These notes cover running Cutavero locally and preparing a deployment. Test in a separate container and volume, and keep the working installation, its Docker volume and its Vercel project unchanged until you are ready. Never commit `.env`, `.vercel`, account databases, media or backups.
+Needs Docker with Linux containers and NVIDIA GPU support.
 
-## Before deploying a frontend change
+## Run it locally
 
-- `frontend/static/js/config.js` holds the live API address, and the live site needs it. Do not merge a local address into `main`.
-- That address points at a private server. Before making this repository public, move it out of Git and remove it from the history, or change it.
-- Replace the whole `frontend` folder instead of merging it, because files are sometimes removed.
-- If Vercel deploys automatically from this repository, a merge to `main` can update the live site.
+1. Copy `.env.example` to `.env`.
+2. Use your own Firebase project. Enable Google and Email/Password sign-in, authorize your local address, then set the web config in `frontend/static/js/firebase-auth.js` and `PROJECT` and `WEB_KEY` in `backend/firebase_auth.py`.
+3. Point `frontend/static/js/config.js` at `http://127.0.0.1:8000`. Don't commit that change.
+4. Build the images:
 
-## Local development
+   ```sh
+   docker build -t videograb-ai:lab ./ai-lab
+   docker build -f Dockerfile.ai -t cutavero:dev .
+   docker network create cutavero-dev-net
+   ```
 
-- Docker Desktop with Linux containers and NVIDIA GPU support for AI.
-- Build the existing base image only if it is missing: `docker build -t videograb-ai:lab ./ai-lab`.
-- From repository root: `docker build -f Dockerfile.ai -t cutavero:dev .`.
-- Point `frontend/static/js/config.js` at `http://127.0.0.1:8000`, and leave that change out of your commits.
-- Copy `.env.example` to `.env` and review settings. Set up a separate Firebase project for development: replace the public web configuration in `frontend/static/js/cutavero-firebase10.js` and `PROJECT` / `WEB_KEY` in `backend/firebase_auth.py`; enable Google and Email/Password and authorize your frontend domain. Do not use a service account key in the frontend.
-- Create a dedicated bridge: `docker network create cutavero-dev-net`. Use a separate named volume and container (do not reuse the live volume). Ensure port 8000 is free before starting.
+5. Start the API:
 
-```powershell
-docker run -d --name cutavero-dev --network cutavero-dev-net --dns 1.1.1.1 --dns 8.8.8.8 --gpus all --cap-drop=ALL --cap-add=NET_ADMIN --cap-add=SETUID --cap-add=SETGID --cap-add=SETPCAP --security-opt no-new-privileges:true --cpus=6 --memory=4g --memory-swap=4g --env-file .env -v cutavero-dev-data:/app/data -p 127.0.0.1:8000:8000 cutavero:dev
-```
+   ```powershell
+   docker run -d --name cutavero-dev --network cutavero-dev-net --dns 1.1.1.1 --dns 8.8.8.8 --gpus all --cap-drop=ALL --cap-add=NET_ADMIN --cap-add=SETUID --cap-add=SETGID --cap-add=SETPCAP --security-opt no-new-privileges:true --cpus=6 --memory=4g --memory-swap=4g --env-file .env -v cutavero-dev-data:/app/data -p 127.0.0.1:8000:8000 cutavero:dev
+   ```
 
-Use `docker exec -it cutavero-dev python -m backend.accounts` for local administrator setup. Serve the frontend separately: `python -m http.server 5500 --bind 127.0.0.1 --directory frontend`. Browse `http://127.0.0.1:5500/`. The Flask HTML routes and `templates/` are legacy. The current frontend is served separately, not by Flask. API health: `curl.exe http://127.0.0.1:8000/api/health`.
+6. Create an admin with `docker exec -it cutavero-dev python -m backend.accounts`.
+7. Serve the frontend and open <http://127.0.0.1:5500>:
 
-For production, check the HTTPS API address in `config.js`, set the matching `FRONTEND_ORIGIN`, and deploy the frontend directory only. Do not connect automatic Vercel deployments until you have checked their configuration. Keep the repo private while beta security and licensing are reviewed. Commercial deployment requires a hosting plan permitting it.
+   ```sh
+   python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+   ```
 
-Existing tests: `python -m unittest discover -s tests`. These are not comprehensive authentication, GPU or end-to-end tests. The latest 100 accepted job records per account are retained in SQLite; active work is interrupted on backend restart and processed files remain temporary. Browser sessions are tab-scoped; Firebase-backed Cutavero sessions expire after an hour. Password reset does not immediately revoke existing Cutavero sessions. Retain the database backup and test recovery before production migration.
+Check the API with `curl http://127.0.0.1:8000/api/health`.
+
+The container needs its own bridge network. It sets up an outbound firewall on start and exits if that fails.
+
+## Deploy
+
+- Deploy only `frontend/`, and replace the whole folder. Merging leaves deleted files behind.
+- `config.js` on `main` has the live API address. The site breaks if a local address is merged.
+- Set `FRONTEND_ORIGIN` to the site's address, or the API will refuse its requests.
+- Back up the database before updating the API. Restarting it interrupts running jobs.
+- The API address belongs to a private server. Change it before making this repository public.
 
 ## Settings
 
-Set these in your own `.env`. Never commit that file.
+These go in `.env`. See `.env.example` for safe defaults.
 
 | Name | Purpose |
 | --- | --- |
@@ -46,14 +58,17 @@ Set these in your own `.env`. Never commit that file.
 | `VIDEOGRAB_BILLING_SANDBOX`, `VIDEOGRAB_DEV_CHECKOUT_ENABLED`, `VIDEOGRAB_BILLING_TEST_EMAIL` | Simulated billing for development only |
 | `CUTAVERO_LOCAL_TRT_MONITOR` | `1` checks the GPU temperature more often and logs the worker |
 
-## AI models
+## Models
 
-Weights are excluded from Git because of their size.
+Model files are too big for Git.
 
-- **Real-ESRGAN** x2plus, x4plus and General x4v3 are downloaded from the official releases while the images build.
-- **RealBasicVSR** needs `realbasicvsr.pth` (about 148 MB) in `backend/realbasicvsr_assets/`. The backend checks its SHA-256 prefix before loading it. High-quality restoration of supported sources fails without this file.
-- **TensorRT** is optional. If `/opt/vg-ai/x4plus-fp16-192.ts` is in the image, x4plus uses it. It has to be compiled for the GPU in use.
+- Real-ESRGAN downloads while the images build.
+- RealBasicVSR needs `realbasicvsr.pth` (148 MB) in `backend/realbasicvsr_assets/`. Its checksum is verified when it loads.
+- `Dockerfile.tensorrt` and `Dockerfile.realbasicvsr` add the faster x4plus engine. It needs `x4plus-fp16-192.ts` in the project root, compiled for your GPU. Without it, x4plus runs on plain PyTorch.
 
-## Known test failures
+## Good to know
 
-4 of the 33 unit tests fail. They are in `tests/test_ai_models.py` and still expect the Real-ESRGAN models that were used before RealBasicVSR was added. The backend code is newer than those tests.
+- Sessions belong to one browser tab, and Firebase sessions last an hour.
+- Changing a password in Firebase doesn't end a Cutavero session that's already open.
+- Accounts keep their last 100 jobs. Finished files are deleted after about six hours.
+- `templates/` and the root `static/` folder are the original interface, which Flask still serves at `/`.

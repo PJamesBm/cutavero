@@ -1,5 +1,4 @@
-
-"""Central capability registry for Cutavero platforms."""
+"""What each platform supports."""
 
 PLATFORM_CAPABILITIES = {
     "youtube": {

@@ -8,26 +8,26 @@ from backend.routes import api
 
 app = Flask(__name__)
 
-app.config["MAX_CONTENT_LENGTH"] = (
-    config.MAX_UPLOAD_MB + 10
-) * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = (config.MAX_UPLOAD_MB + 10) * 1024 * 1024
 
 config.DOWNLOAD_DIR.mkdir(exist_ok=True)
 
 from backend.accounts import api as accounts_api, init, interrupt_activity
+
 init()
 interrupt_activity()
 app.register_blueprint(accounts_api)
 from backend.firebase_auth import api as firebase_api
+
 app.register_blueprint(firebase_api)
 from backend.accounts import db
 from backend import insights
 from backend.insights_api import api as insights_api
+
 with db() as connection:
     insights.init(connection)
 app.register_blueprint(insights_api)
 app.register_blueprint(api)
-
 
 
 # Allowed frontend addresses
@@ -45,20 +45,16 @@ if frontend_origin:
 
 @app.before_request
 def limit_body():
-    if (
-        request.path != "/api/upscale"
-        and (request.content_length or 0) > 16 * 1024
-    ):
+    if request.path != "/api/upscale" and (request.content_length or 0) > 16 * 1024:
         return jsonify(error="Request too large."), 413
 
 
 app.before_request(check_auth)
 
+
 @app.errorhandler(413)
 def too_large(e):
-    return jsonify(
-        error=f"File too large. The limit is {config.MAX_UPLOAD_MB} MB."
-    ), 413
+    return jsonify(error=f"File too large. The limit is {config.MAX_UPLOAD_MB} MB."), 413
 
 
 @app.after_request
@@ -76,12 +72,8 @@ def security_headers(resp):
 
         if origin in ALLOWED_ORIGINS:
             resp.headers["Access-Control-Allow-Origin"] = origin
-            resp.headers["Access-Control-Allow-Methods"] = (
-                "GET, POST, OPTIONS"
-            )
-            resp.headers["Access-Control-Allow-Headers"] = (
-            "Content-Type, Authorization"
-            )
+            resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+            resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
 
     return resp
 
@@ -89,14 +81,12 @@ def security_headers(resp):
 # Backend health check
 @app.route("/api/health", methods=["GET"])
 def health():
-    response = jsonify(
-        status="online",
-        service="Cutavero"
-    )
+    response = jsonify(status="online", service="Cutavero")
 
     response.headers["Cache-Control"] = "no-store"
 
     return response
+
 
 @app.route("/api/auth/verify", methods=["GET"])
 def verify_auth():
@@ -111,11 +101,7 @@ def home():
 
 
 for _page in ("about", "privacy", "terms"):
-    app.add_url_rule(
-        f"/{_page}",
-        _page,
-        (lambda p: lambda: render_template(f"{p}.html"))(_page)
-    )
+    app.add_url_rule(f"/{_page}", _page, (lambda p: lambda: render_template(f"{p}.html"))(_page))
 
 
 @app.errorhandler(404)
@@ -132,6 +118,4 @@ def server_error(e):
 
 
 if __name__ == "__main__":
-    app.run(
-        debug=os.environ.get("FLASK_DEBUG") == "1"
-    )
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
